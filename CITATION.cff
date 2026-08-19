@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or the archived artefacts, please cite them as below.
+  The accompanying paper is under review; this entry will be updated when it
+  appears.
+title: "CaST: Calibrated Structure-Text Retrieval for Biomedical Ontologies"
+abstract: >-
+  Replication package for CaST. Separates ontology grounding into
+  known-ontology navigation and unseen-concept placement, introduces two
+  leakage-free evaluation protocols, and shows that calibration of the fusion
+  weight rather than the geometry of the structural embedding determines
+  retrieval performance.
+type: software
+version: v1.0-jbhi-r1
+license: MIT
+repository-code: "https://github.com/oudeng/CaST"
+authors:
+  - family-names: Deng
+    given-names: Ou
+    affiliation: Waseda University
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # first author to fill in
+  - family-names: Nishimura
+    given-names: Shoji
+    affiliation: Waseda University
+  - family-names: Ogihara
+    given-names: Atsushi
+    affiliation: Waseda University
+  - family-names: Jin
+    given-names: Qun
+    affiliation: Waseda University
+keywords:
+  - biomedical ontologies
+  - ontology grounding
+  - hybrid retrieval
+  - score calibration
+  - evaluation methodology
+references:
+  - type: data
+    title: "CaST: trained artefacts for the JBHI R1 submission"
+    doi: 10.5281/zenodo.21737346
+    version: v1.0-jbhi-r1

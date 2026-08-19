@@ -1,0 +1,687 @@
+table,cell,value,source,note
+Table 1,Concepts/HPO,"19,408",phase2/_t224_ontology_stats_raw.csv,
+Table 1,Concepts/DO,"12,001",phase2/_t224_ontology_stats_raw.csv,
+Table 1,Concepts/GO,"38,245",phase2/_t224_ontology_stats_raw.csv,
+Table 1,\textsc{is-a} edges/HPO,"23,765",phase2/_t224_ontology_stats_raw.csv,
+Table 1,\textsc{is-a} edges/DO,"16,895",phase2/_t224_ontology_stats_raw.csv,
+Table 1,\textsc{is-a} edges/GO,"57,824",phase2/_t224_ontology_stats_raw.csv,
+Table 1,Max.\ depth/HPO,14,phase2/_t224_ontology_stats_raw.csv,
+Table 1,Max.\ depth/DO,12,phase2/_t224_ontology_stats_raw.csv,
+Table 1,Max.\ depth/GO,13,phase2/_t224_ontology_stats_raw.csv,
+Table 1,Mean depth/HPO,6.84,phase2/_t224_ontology_stats_raw.csv,
+Table 1,Mean depth/DO,5.11,phase2/_t224_ontology_stats_raw.csv,
+Table 1,Mean depth/GO,5.23,phase2/_t224_ontology_stats_raw.csv,
+Table 1,Multi-parent concepts/HPO,18.70\%,phase2/_t224_ontology_stats_raw.csv,
+Table 1,Multi-parent concepts/DO,38.18\%,phase2/_t224_ontology_stats_raw.csv,
+Table 1,Multi-parent concepts/GO,38.68\%,phase2/_t224_ontology_stats_raw.csv,
+Table 1,n_QH/HPO,"1,942",phase2_6/ladder_perquery.csv,
+Table 1,L-sub share/HPO,14.4\%,phase2_6/ladder_perquery.csv,
+Table 1,L-part share/HPO,55.7\%,phase2_6/ladder_perquery.csv,
+Table 1,L-zero share/HPO,29.8\%,phase2_6/ladder_perquery.csv,
+Table 1,n_QH/DO,"1,201",phase2_6/ladder_perquery.csv,
+Table 1,L-sub share/DO,47.4\%,phase2_6/ladder_perquery.csv,
+Table 1,L-part share/DO,24.6\%,phase2_6/ladder_perquery.csv,
+Table 1,L-zero share/DO,28.0\%,phase2_6/ladder_perquery.csv,
+Table 1,n_QH/GO,"3,825",phase2_6/ladder_perquery.csv,
+Table 1,L-sub share/GO,34.9\%,phase2_6/ladder_perquery.csv,
+Table 1,L-part share/GO,36.5\%,phase2_6/ladder_perquery.csv,
+Table 1,L-zero share/GO,28.6\%,phase2_6/ladder_perquery.csv,
+Table 1,L-zero dense baseline/HPO,0.2541,phase2_6/fusion_control.csv,"section=level, system=euclid_text, all_qh"
+Table 1,L-zero dense baseline/DO,0.1511,phase2_6/fusion_control.csv,"section=level, system=euclid_text, all_qh"
+Table 1,L-zero dense baseline/GO,0.0650,phase2_6/fusion_control.csv,"section=level, system=euclid_text, all_qh"
+Table 2 (inductive),Dense text index/HPO,0.5506+-0.0070,phase2_6/ladder_perquery.csv,"col=euclid_text__hits10, 5 seeds"
+Table 2 (inductive),Dense text index/DO,0.4126+-0.0141,phase2_6/ladder_perquery.csv,"col=euclid_text__hits10, 5 seeds"
+Table 2 (inductive),Dense text index/GO,0.4259+-0.0060,phase2_6/ladder_perquery.csv,"col=euclid_text__hits10, 5 seeds"
+Table 2 (inductive),"BM25 (tuned $k_1$, $b$)/HPO",0.4265+-0.0172,phase2_6/fusion_perquery.csv,"col=bm25, 5 seeds"
+Table 2 (inductive),"BM25 (tuned $k_1$, $b$) delta/HPO",-0.1240 (0/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),"BM25 (tuned $k_1$, $b$)/DO",0.3695+-0.0078,phase2_6/fusion_perquery.csv,"col=bm25, 5 seeds"
+Table 2 (inductive),"BM25 (tuned $k_1$, $b$) delta/DO",-0.0431 (0/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),"BM25 (tuned $k_1$, $b$)/GO",0.3623+-0.0071,phase2_6/fusion_perquery.csv,"col=bm25, 5 seeds"
+Table 2 (inductive),"BM25 (tuned $k_1$, $b$) delta/GO",-0.0637 (0/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),BM25 + dense (calibrated)/HPO,0.5957+-0.0039,phase2_6/fusion_perquery.csv,"col=bm25_dense_const, 5 seeds"
+Table 2 (inductive),BM25 + dense (calibrated) delta/HPO,+0.0452 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),BM25 + dense (calibrated)/DO,0.4836+-0.0065,phase2_6/fusion_perquery.csv,"col=bm25_dense_const, 5 seeds"
+Table 2 (inductive),BM25 + dense (calibrated) delta/DO,+0.0710 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),BM25 + dense (calibrated)/GO,0.4586+-0.0102,phase2_6/fusion_perquery.csv,"col=bm25_dense_const, 5 seeds"
+Table 2 (inductive),BM25 + dense (calibrated) delta/GO,+0.0327 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),Structure branch only ($\alpha=1$)/HPO,0.2842+-0.0131,phase2_6/ladder_perquery.csv,"col=quam_no_gate__hits10, 5 seeds"
+Table 2 (inductive),Structure branch only ($\alpha=1$) delta/HPO,-0.2664 (0/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),Structure branch only ($\alpha=1$)/DO,0.3469+-0.0104,phase2_6/ladder_perquery.csv,"col=quam_no_gate__hits10, 5 seeds"
+Table 2 (inductive),Structure branch only ($\alpha=1$) delta/DO,-0.0656 (0/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),Structure branch only ($\alpha=1$)/GO,0.2535+-0.0058,phase2_6/ladder_perquery.csv,"col=quam_no_gate__hits10, 5 seeds"
+Table 2 (inductive),Structure branch only ($\alpha=1$) delta/GO,-0.1724 (0/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),"Gate working point ($\alpha\!\approx\!0.89$, R0)/HPO",0.3593+-0.0164,phase2_6/ladder_perquery.csv,"col=gate__hits10, 5 seeds"
+Table 2 (inductive),"Gate working point ($\alpha\!\approx\!0.89$, R0) delta/HPO",-0.1913 (0/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),"Gate working point ($\alpha\!\approx\!0.89$, R0)/DO",0.4156+-0.0164,phase2_6/ladder_perquery.csv,"col=gate__hits10, 5 seeds"
+Table 2 (inductive),"Gate working point ($\alpha\!\approx\!0.89$, R0) delta/DO",+0.0030 (3/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),"Gate working point ($\alpha\!\approx\!0.89$, R0)/GO",0.2726+-0.0064,phase2_6/ladder_perquery.csv,"col=gate__hits10, 5 seeds"
+Table 2 (inductive),"Gate working point ($\alpha\!\approx\!0.89$, R0) delta/GO",-0.1534 (0/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (inductive),"Gate, recalibrated/HPO",0.6438+-0.0143,phase2_6/ladder_perquery.csv,"col=gate_recalibrated__hits10, 5 seeds"
+Table 2 (inductive),"Gate, recalibrated delta/HPO",+0.2845 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 5
+Table 2 (inductive),"Gate, recalibrated/DO",0.5677+-0.0192,phase2_6/ladder_perquery.csv,"col=gate_recalibrated__hits10, 5 seeds"
+Table 2 (inductive),"Gate, recalibrated delta/DO",+0.1522 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 5
+Table 2 (inductive),"Gate, recalibrated/GO",0.5349+-0.0050,phase2_6/ladder_perquery.csv,"col=gate_recalibrated__hits10, 5 seeds"
+Table 2 (inductive),"Gate, recalibrated delta/GO",+0.2624 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 5
+Table 2 (inductive),\textbf{CaST-2} (dense + structure)/HPO,0.6451+-0.0132,phase2_6/ladder_perquery.csv,"col=alpha_const__hits10, 5 seeds"
+Table 2 (inductive),\textbf{CaST-2} (dense + structure) delta/HPO,+0.0013 (3/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 6
+Table 2 (inductive),\textbf{CaST-2} (dense + structure)/DO,0.5635+-0.0170,phase2_6/ladder_perquery.csv,"col=alpha_const__hits10, 5 seeds"
+Table 2 (inductive),\textbf{CaST-2} (dense + structure) delta/DO,-0.0042 (1/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 6
+Table 2 (inductive),\textbf{CaST-2} (dense + structure)/GO,0.5304+-0.0075,phase2_6/ladder_perquery.csv,"col=alpha_const__hits10, 5 seeds"
+Table 2 (inductive),\textbf{CaST-2} (dense + structure) delta/GO,-0.0046 (1/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 6
+Table 2 (inductive),\quad + discriminator routing/HPO,0.6465+-0.0091,phase2_6/ladder_perquery.csv,"col=feasible_two_level__hits10, 5 seeds"
+Table 2 (inductive),\quad + discriminator routing delta/HPO,+0.0014 (3/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (inductive),\quad + discriminator routing/DO,0.5713+-0.0214,phase2_6/ladder_perquery.csv,"col=feasible_two_level__hits10, 5 seeds"
+Table 2 (inductive),\quad + discriminator routing delta/DO,+0.0078 (4/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (inductive),\quad + discriminator routing/GO,0.5505+-0.0036,phase2_6/ladder_perquery.csv,"col=feasible_two_level__hits10, 5 seeds"
+Table 2 (inductive),\quad + discriminator routing delta/GO,+0.0201 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (inductive),\quad + oracle stratum (ceiling)/HPO,0.6516+-0.0081,phase2_6/ladder_perquery.csv,"col=oracle_two_level__hits10, 5 seeds"
+Table 2 (inductive),\quad + oracle stratum (ceiling) delta/HPO,+0.0065 (4/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (inductive),\quad + oracle stratum (ceiling)/DO,0.5704+-0.0196,phase2_6/ladder_perquery.csv,"col=oracle_two_level__hits10, 5 seeds"
+Table 2 (inductive),\quad + oracle stratum (ceiling) delta/DO,+0.0069 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (inductive),\quad + oracle stratum (ceiling)/GO,0.5838+-0.0024,phase2_6/ladder_perquery.csv,"col=oracle_two_level__hits10, 5 seeds"
+Table 2 (inductive),\quad + oracle stratum (ceiling) delta/GO,+0.0534 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (inductive),\textbf{CaST-3} (dense + BM25 + structure)/HPO,0.7049+-0.0157,phase2_6/fusion_perquery.csv,"col=triple_const, 5 seeds"
+Table 2 (inductive),\textbf{CaST-3} (dense + BM25 + structure) delta/HPO,+0.0598 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 7
+Table 2 (inductive),\textbf{CaST-3} (dense + BM25 + structure)/DO,0.6344+-0.0197,phase2_6/fusion_perquery.csv,"col=triple_const, 5 seeds"
+Table 2 (inductive),\textbf{CaST-3} (dense + BM25 + structure) delta/DO,+0.0709 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 7
+Table 2 (inductive),\textbf{CaST-3} (dense + BM25 + structure)/GO,0.6094+-0.0051,phase2_6/fusion_perquery.csv,"col=triple_const, 5 seeds"
+Table 2 (inductive),\textbf{CaST-3} (dense + BM25 + structure) delta/GO,+0.0791 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 7
+Table 2 (full),Dense text index/HPO,0.5464+-0.0071,phase2_6/ladder_perquery.csv,"col=euclid_text__hits10, 5 seeds"
+Table 2 (full),Dense text index/DO,0.4099+-0.0172,phase2_6/ladder_perquery.csv,"col=euclid_text__hits10, 5 seeds"
+Table 2 (full),Dense text index/GO,0.4327+-0.0066,phase2_6/ladder_perquery.csv,"col=euclid_text__hits10, 5 seeds"
+Table 2 (full),"BM25 (tuned $k_1$, $b$)/HPO",0.4213+-0.0160,phase2_6/fusion_perquery.csv,"col=bm25, 5 seeds"
+Table 2 (full),"BM25 (tuned $k_1$, $b$) delta/HPO",-0.1251 (0/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),"BM25 (tuned $k_1$, $b$)/DO",0.3722+-0.0085,phase2_6/fusion_perquery.csv,"col=bm25, 5 seeds"
+Table 2 (full),"BM25 (tuned $k_1$, $b$) delta/DO",-0.0378 (0/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),"BM25 (tuned $k_1$, $b$)/GO",0.3668+-0.0086,phase2_6/fusion_perquery.csv,"col=bm25, 5 seeds"
+Table 2 (full),"BM25 (tuned $k_1$, $b$) delta/GO",-0.0659 (0/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),BM25 + dense (calibrated)/HPO,0.5894+-0.0044,phase2_6/fusion_perquery.csv,"col=bm25_dense_const, 5 seeds"
+Table 2 (full),BM25 + dense (calibrated) delta/HPO,+0.0429 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),BM25 + dense (calibrated)/DO,0.4778+-0.0070,phase2_6/fusion_perquery.csv,"col=bm25_dense_const, 5 seeds"
+Table 2 (full),BM25 + dense (calibrated) delta/DO,+0.0679 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),BM25 + dense (calibrated)/GO,0.4657+-0.0122,phase2_6/fusion_perquery.csv,"col=bm25_dense_const, 5 seeds"
+Table 2 (full),BM25 + dense (calibrated) delta/GO,+0.0330 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),Structure branch only ($\alpha=1$)/HPO,0.3067+-0.0117,phase2_6/ladder_perquery.csv,"col=quam_no_gate__hits10, 5 seeds"
+Table 2 (full),Structure branch only ($\alpha=1$) delta/HPO,-0.2398 (0/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),Structure branch only ($\alpha=1$)/DO,0.3663+-0.0114,phase2_6/ladder_perquery.csv,"col=quam_no_gate__hits10, 5 seeds"
+Table 2 (full),Structure branch only ($\alpha=1$) delta/DO,-0.0436 (0/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),Structure branch only ($\alpha=1$)/GO,0.2650+-0.0110,phase2_6/ladder_perquery.csv,"col=quam_no_gate__hits10, 5 seeds"
+Table 2 (full),Structure branch only ($\alpha=1$) delta/GO,-0.1677 (0/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),"Gate working point ($\alpha\!\approx\!0.89$, R0)/HPO",0.3648+-0.0120,phase2_6/ladder_perquery.csv,"col=gate__hits10, 5 seeds"
+Table 2 (full),"Gate working point ($\alpha\!\approx\!0.89$, R0) delta/HPO",-0.1816 (0/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),"Gate working point ($\alpha\!\approx\!0.89$, R0)/DO",0.4276+-0.0157,phase2_6/ladder_perquery.csv,"col=gate__hits10, 5 seeds"
+Table 2 (full),"Gate working point ($\alpha\!\approx\!0.89$, R0) delta/DO",+0.0176 (4/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),"Gate working point ($\alpha\!\approx\!0.89$, R0)/GO",0.2817+-0.0117,phase2_6/ladder_perquery.csv,"col=gate__hits10, 5 seeds"
+Table 2 (full),"Gate working point ($\alpha\!\approx\!0.89$, R0) delta/GO",-0.1510 (0/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 1
+Table 2 (full),"Gate, recalibrated/HPO",0.6655+-0.0135,phase2_6/ladder_perquery.csv,"col=gate_recalibrated__hits10, 5 seeds"
+Table 2 (full),"Gate, recalibrated delta/HPO",+0.3007 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 5
+Table 2 (full),"Gate, recalibrated/DO",0.5864+-0.0160,phase2_6/ladder_perquery.csv,"col=gate_recalibrated__hits10, 5 seeds"
+Table 2 (full),"Gate, recalibrated delta/DO",+0.1588 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 5
+Table 2 (full),"Gate, recalibrated/GO",0.5718+-0.0117,phase2_6/ladder_perquery.csv,"col=gate_recalibrated__hits10, 5 seeds"
+Table 2 (full),"Gate, recalibrated delta/GO",+0.2901 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 5
+Table 2 (full),\textbf{CaST-2} (dense + structure)/HPO,0.6650+-0.0109,phase2_6/ladder_perquery.csv,"col=alpha_const__hits10, 5 seeds"
+Table 2 (full),\textbf{CaST-2} (dense + structure) delta/HPO,-0.0005 (2/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 6
+Table 2 (full),\textbf{CaST-2} (dense + structure)/DO,0.5856+-0.0120,phase2_6/ladder_perquery.csv,"col=alpha_const__hits10, 5 seeds"
+Table 2 (full),\textbf{CaST-2} (dense + structure) delta/DO,-0.0009 (2/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 6
+Table 2 (full),\textbf{CaST-2} (dense + structure)/GO,0.5701+-0.0100,phase2_6/ladder_perquery.csv,"col=alpha_const__hits10, 5 seeds"
+Table 2 (full),\textbf{CaST-2} (dense + structure) delta/GO,-0.0017 (1/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 6
+Table 2 (full),\quad + discriminator routing/HPO,0.6681+-0.0118,phase2_6/ladder_perquery.csv,"col=feasible_two_level__hits10, 5 seeds"
+Table 2 (full),\quad + discriminator routing delta/HPO,+0.0031 (4/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (full),\quad + discriminator routing/DO,0.5893+-0.0135,phase2_6/ladder_perquery.csv,"col=feasible_two_level__hits10, 5 seeds"
+Table 2 (full),\quad + discriminator routing delta/DO,+0.0037 (4/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (full),\quad + discriminator routing/GO,0.5833+-0.0073,phase2_6/ladder_perquery.csv,"col=feasible_two_level__hits10, 5 seeds"
+Table 2 (full),\quad + discriminator routing delta/GO,+0.0132 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (full),\quad + oracle stratum (ceiling)/HPO,0.6767+-0.0127,phase2_6/ladder_perquery.csv,"col=oracle_two_level__hits10, 5 seeds"
+Table 2 (full),\quad + oracle stratum (ceiling) delta/HPO,+0.0117 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (full),\quad + oracle stratum (ceiling)/DO,0.5884+-0.0079,phase2_6/ladder_perquery.csv,"col=oracle_two_level__hits10, 5 seeds"
+Table 2 (full),\quad + oracle stratum (ceiling) delta/DO,+0.0028 (4/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (full),\quad + oracle stratum (ceiling)/GO,0.6131+-0.0057,phase2_6/ladder_perquery.csv,"col=oracle_two_level__hits10, 5 seeds"
+Table 2 (full),\quad + oracle stratum (ceiling) delta/GO,+0.0430 (5/5),phase2_6/ladder_perquery.csv,paired per-seed difference vs row 7
+Table 2 (full),\textbf{CaST-3} (dense + BM25 + structure)/HPO,0.7371+-0.0070,phase2_6/fusion_perquery.csv,"col=triple_const, 5 seeds"
+Table 2 (full),\textbf{CaST-3} (dense + BM25 + structure) delta/HPO,+0.0721 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 7
+Table 2 (full),\textbf{CaST-3} (dense + BM25 + structure)/DO,0.6596+-0.0071,phase2_6/fusion_perquery.csv,"col=triple_const, 5 seeds"
+Table 2 (full),\textbf{CaST-3} (dense + BM25 + structure) delta/DO,+0.0741 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 7
+Table 2 (full),\textbf{CaST-3} (dense + BM25 + structure)/GO,0.6375+-0.0062,phase2_6/fusion_perquery.csv,"col=triple_const, 5 seeds"
+Table 2 (full),\textbf{CaST-3} (dense + BM25 + structure) delta/GO,+0.0674 (5/5),phase2_6/fusion_perquery.csv,paired per-seed difference vs row 7
+Table 3,HPO/lorentz/d32/QH_h10_inductive_ALL,0.0855,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d32/QH_h10_inductive_Lzero,0.032,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d32/rerank_ms_median,0.0365,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d32/e2e_soft_ms_median,1.4135,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d32/peak_rss_MiB,1081.7969,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d32/serving_disk_MiB,124.054,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d32/params_per_edge,6.73,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d64/QH_h10_inductive_ALL,0.1773,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d64/QH_h10_inductive_Lzero,0.128,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d64/rerank_ms_median,0.0378,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d64/e2e_soft_ms_median,1.503,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d64/peak_rss_MiB,1087.2617,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d64/serving_disk_MiB,128.8861,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d64/params_per_edge,13.47,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d128/QH_h10_inductive_ALL,0.2474,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d128/QH_h10_inductive_Lzero,0.2093,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d128/rerank_ms_median,0.0402,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d128/e2e_soft_ms_median,1.5796,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d128/peak_rss_MiB,1097.2227,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d128/serving_disk_MiB,138.5504,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d128/params_per_edge,26.93,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d256/QH_h10_inductive_ALL,0.2741,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d256/QH_h10_inductive_Lzero,0.25,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d256/rerank_ms_median,0.0445,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d256/e2e_soft_ms_median,1.8351,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d256/peak_rss_MiB,1117.4258,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d256/serving_disk_MiB,157.8789,phase2/capacity_indexability.csv,
+Table 3,HPO/lorentz/d256/params_per_edge,53.86,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d32/QH_h10_inductive_ALL,0.078,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d32/QH_h10_inductive_Lzero,0.0333,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d32/rerank_ms_median,0.0129,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d32/e2e_soft_ms_median,1.3458,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d32/peak_rss_MiB,1052.2109,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d32/serving_disk_MiB,124.0539,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d32/params_per_edge,6.73,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d64/QH_h10_inductive_ALL,0.1674,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d64/QH_h10_inductive_Lzero,0.1126,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d64/rerank_ms_median,0.0145,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d64/e2e_soft_ms_median,1.4078,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d64/peak_rss_MiB,1057.0664,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d64/serving_disk_MiB,128.886,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d64/params_per_edge,13.47,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d128/QH_h10_inductive_ALL,0.2436,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d128/QH_h10_inductive_Lzero,0.1951,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d128/rerank_ms_median,0.0163,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d128/e2e_soft_ms_median,1.5572,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d128/peak_rss_MiB,1067.7227,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d128/serving_disk_MiB,138.5503,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d128/params_per_edge,26.93,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d256/QH_h10_inductive_ALL,0.2891,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d256/QH_h10_inductive_Lzero,0.267,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d256/rerank_ms_median,0.0218,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d256/e2e_soft_ms_median,1.7489,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d256/peak_rss_MiB,1087.4648,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d256/serving_disk_MiB,157.8791,phase2/capacity_indexability.csv,
+Table 3,HPO/euclidean/d256/params_per_edge,53.86,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d32/QH_h10_inductive_ALL,0.0848,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d32/QH_h10_inductive_Lzero,0.0422,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d32/rerank_ms_median,0.0367,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d32/e2e_soft_ms_median,1.1662,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d32/peak_rss_MiB,1023.5117,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d32/serving_disk_MiB,76.7435,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d32/params_per_edge,9.47,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d64/QH_h10_inductive_ALL,0.1819,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d64/QH_h10_inductive_Lzero,0.1002,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d64/rerank_ms_median,0.0382,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d64/e2e_soft_ms_median,1.2026,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d64/peak_rss_MiB,1026.2969,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d64/serving_disk_MiB,79.7674,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d64/params_per_edge,18.94,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d128/QH_h10_inductive_ALL,0.288,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d128/QH_h10_inductive_Lzero,0.1886,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d128/rerank_ms_median,0.0406,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d128/e2e_soft_ms_median,1.2801,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d128/peak_rss_MiB,1032.5938,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d128/serving_disk_MiB,85.815,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d128/params_per_edge,37.88,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d256/QH_h10_inductive_ALL,0.3326,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d256/QH_h10_inductive_Lzero,0.225,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d256/rerank_ms_median,0.045,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d256/e2e_soft_ms_median,1.4248,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d256/peak_rss_MiB,1045.6367,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d256/serving_disk_MiB,97.9102,phase2/capacity_indexability.csv,
+Table 3,DO/lorentz/d256/params_per_edge,75.76,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d32/QH_h10_inductive_ALL,0.0822,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d32/QH_h10_inductive_Lzero,0.058,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d32/rerank_ms_median,0.0128,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d32/e2e_soft_ms_median,1.0803,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d32/peak_rss_MiB,992.4766,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d32/serving_disk_MiB,76.7435,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d32/params_per_edge,9.47,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d64/QH_h10_inductive_ALL,0.1813,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d64/QH_h10_inductive_Lzero,0.1279,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d64/rerank_ms_median,0.0137,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d64/e2e_soft_ms_median,1.1192,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d64/peak_rss_MiB,996.0664,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d64/serving_disk_MiB,79.7674,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d64/params_per_edge,18.94,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d128/QH_h10_inductive_ALL,0.2906,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d128/QH_h10_inductive_Lzero,0.1956,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d128/rerank_ms_median,0.0158,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d128/e2e_soft_ms_median,1.2157,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d128/peak_rss_MiB,1002.0156,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d128/serving_disk_MiB,85.815,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d128/params_per_edge,37.88,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d256/QH_h10_inductive_ALL,0.3645,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d256/QH_h10_inductive_Lzero,0.2634,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d256/rerank_ms_median,0.0214,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d256/e2e_soft_ms_median,1.3764,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d256/peak_rss_MiB,1015.7773,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d256/serving_disk_MiB,97.9102,phase2/capacity_indexability.csv,
+Table 3,DO/euclidean/d256/params_per_edge,75.76,phase2/capacity_indexability.csv,
+SM metrics (inductive),Dense text/HPO/euclid_text__hits5,0.4361,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Dense text/HPO/euclid_text__rr,0.2910,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Dense text/HPO/anc_f1_micro,0.097,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),Dense text/DO/euclid_text__hits5,0.3131,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Dense text/DO/euclid_text__rr,0.1994,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Dense text/DO/anc_f1_micro,0.064,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),Dense text/GO/euclid_text__hits5,0.3405,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Dense text/GO/euclid_text__rr,0.2400,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Dense text/GO/anc_f1_micro,0.069,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),Structure only/HPO/quam_no_gate__hits5,0.2180,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Structure only/HPO/quam_no_gate__rr,0.1347,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Structure only/HPO/anc_f1_micro,0.237,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),Structure only/DO/quam_no_gate__hits5,0.2908,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Structure only/DO/quam_no_gate__rr,0.2189,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Structure only/DO/anc_f1_micro,0.148,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),Structure only/GO/quam_no_gate__hits5,0.1945,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Structure only/GO/quam_no_gate__rr,0.1351,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Structure only/GO/anc_f1_micro,0.220,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),Gate (R0)/HPO/gate__hits5,0.2679,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Gate (R0)/HPO/gate__rr,0.1654,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Gate (R0)/HPO/anc_f1_micro,0.249,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),Gate (R0)/DO/gate__hits5,0.3378,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Gate (R0)/DO/gate__rr,0.2440,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Gate (R0)/DO/anc_f1_micro,0.157,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),Gate (R0)/GO/gate__hits5,0.2055,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Gate (R0)/GO/gate__rr,0.1420,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),Gate (R0)/GO/anc_f1_micro,0.225,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),"Gate, recalibrated/HPO/gate_recalibrated__hits5",0.5312,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),"Gate, recalibrated/HPO/gate_recalibrated__rr",0.3630,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),"Gate, recalibrated/HPO/anc_f1_micro",0.193,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),"Gate, recalibrated/DO/gate_recalibrated__hits5",0.4621,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),"Gate, recalibrated/DO/gate_recalibrated__rr",0.3173,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),"Gate, recalibrated/DO/anc_f1_micro",0.127,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),"Gate, recalibrated/GO/gate_recalibrated__hits5",0.4232,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),"Gate, recalibrated/GO/gate_recalibrated__rr",0.2877,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),"Gate, recalibrated/GO/anc_f1_micro",0.166,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),CaST-2/HPO/alpha_const__hits5,0.5320,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),CaST-2/HPO/alpha_const__rr,0.3618,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),CaST-2/HPO/anc_f1_micro,0.193,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),CaST-2/DO/alpha_const__hits5,0.4579,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),CaST-2/DO/alpha_const__rr,0.3134,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),CaST-2/DO/anc_f1_micro,0.125,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),CaST-2/GO/alpha_const__hits5,0.4171,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),CaST-2/GO/alpha_const__rr,0.2802,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),CaST-2/GO/anc_f1_micro,0.171,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),\quad + routing/HPO/feasible_two_level__hits5,0.5357,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + routing/HPO/feasible_two_level__rr,0.3685,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + routing/HPO/anc_f1_micro,0.189,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),\quad + routing/DO/feasible_two_level__hits5,0.4656,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + routing/DO/feasible_two_level__rr,0.3236,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + routing/DO/anc_f1_micro,0.133,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),\quad + routing/GO/feasible_two_level__hits5,0.4408,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + routing/GO/feasible_two_level__rr,0.3050,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + routing/GO/anc_f1_micro,0.168,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),\quad + oracle/HPO/oracle_two_level__hits5,0.5440,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + oracle/HPO/oracle_two_level__rr,0.3728,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + oracle/HPO/anc_f1_micro,0.189,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),\quad + oracle/DO/oracle_two_level__hits5,0.4635,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + oracle/DO/oracle_two_level__rr,0.3197,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + oracle/DO/anc_f1_micro,0.132,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (inductive),\quad + oracle/GO/oracle_two_level__hits5,0.4720,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + oracle/GO/oracle_two_level__rr,0.3285,phase2_6/ladder_perquery.csv,
+SM metrics (inductive),\quad + oracle/GO/anc_f1_micro,0.174,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),Dense text/HPO/euclid_text__hits5,0.4287,phase2_6/ladder_perquery.csv,
+SM metrics (full),Dense text/HPO/euclid_text__rr,0.2850,phase2_6/ladder_perquery.csv,
+SM metrics (full),Dense text/HPO/anc_f1_micro,0.098,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),Dense text/DO/euclid_text__hits5,0.3110,phase2_6/ladder_perquery.csv,
+SM metrics (full),Dense text/DO/euclid_text__rr,0.1959,phase2_6/ladder_perquery.csv,
+SM metrics (full),Dense text/DO/anc_f1_micro,0.064,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),Dense text/GO/euclid_text__hits5,0.3475,phase2_6/ladder_perquery.csv,
+SM metrics (full),Dense text/GO/euclid_text__rr,0.2448,phase2_6/ladder_perquery.csv,
+SM metrics (full),Dense text/GO/anc_f1_micro,0.071,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),Structure only/HPO/quam_no_gate__hits5,0.2299,phase2_6/ladder_perquery.csv,
+SM metrics (full),Structure only/HPO/quam_no_gate__rr,0.1453,phase2_6/ladder_perquery.csv,
+SM metrics (full),Structure only/HPO/anc_f1_micro,0.259,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),Structure only/DO/quam_no_gate__hits5,0.3050,phase2_6/ladder_perquery.csv,
+SM metrics (full),Structure only/DO/quam_no_gate__rr,0.2267,phase2_6/ladder_perquery.csv,
+SM metrics (full),Structure only/DO/anc_f1_micro,0.158,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),Structure only/GO/quam_no_gate__hits5,0.2035,phase2_6/ladder_perquery.csv,
+SM metrics (full),Structure only/GO/quam_no_gate__rr,0.1402,phase2_6/ladder_perquery.csv,
+SM metrics (full),Structure only/GO/anc_f1_micro,0.229,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),Gate (R0)/HPO/gate__hits5,0.2720,phase2_6/ladder_perquery.csv,
+SM metrics (full),Gate (R0)/HPO/gate__rr,0.1700,phase2_6/ladder_perquery.csv,
+SM metrics (full),Gate (R0)/HPO/anc_f1_micro,0.269,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),Gate (R0)/DO/gate__hits5,0.3477,phase2_6/ladder_perquery.csv,
+SM metrics (full),Gate (R0)/DO/gate__rr,0.2491,phase2_6/ladder_perquery.csv,
+SM metrics (full),Gate (R0)/DO/anc_f1_micro,0.168,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),Gate (R0)/GO/gate__hits5,0.2151,phase2_6/ladder_perquery.csv,
+SM metrics (full),Gate (R0)/GO/gate__rr,0.1468,phase2_6/ladder_perquery.csv,
+SM metrics (full),Gate (R0)/GO/anc_f1_micro,0.234,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),"Gate, recalibrated/HPO/gate_recalibrated__hits5",0.5539,phase2_6/ladder_perquery.csv,
+SM metrics (full),"Gate, recalibrated/HPO/gate_recalibrated__rr",0.3761,phase2_6/ladder_perquery.csv,
+SM metrics (full),"Gate, recalibrated/HPO/anc_f1_micro",0.207,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),"Gate, recalibrated/DO/gate_recalibrated__hits5",0.4762,phase2_6/ladder_perquery.csv,
+SM metrics (full),"Gate, recalibrated/DO/gate_recalibrated__rr",0.3295,phase2_6/ladder_perquery.csv,
+SM metrics (full),"Gate, recalibrated/DO/anc_f1_micro",0.135,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),"Gate, recalibrated/GO/gate_recalibrated__hits5",0.4651,phase2_6/ladder_perquery.csv,
+SM metrics (full),"Gate, recalibrated/GO/gate_recalibrated__rr",0.3220,phase2_6/ladder_perquery.csv,
+SM metrics (full),"Gate, recalibrated/GO/anc_f1_micro",0.177,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),CaST-2/HPO/alpha_const__hits5,0.5532,phase2_6/ladder_perquery.csv,
+SM metrics (full),CaST-2/HPO/alpha_const__rr,0.3759,phase2_6/ladder_perquery.csv,
+SM metrics (full),CaST-2/HPO/anc_f1_micro,0.206,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),CaST-2/DO/alpha_const__hits5,0.4774,phase2_6/ladder_perquery.csv,
+SM metrics (full),CaST-2/DO/alpha_const__rr,0.3292,phase2_6/ladder_perquery.csv,
+SM metrics (full),CaST-2/DO/anc_f1_micro,0.135,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),CaST-2/GO/alpha_const__hits5,0.4619,phase2_6/ladder_perquery.csv,
+SM metrics (full),CaST-2/GO/alpha_const__rr,0.3201,phase2_6/ladder_perquery.csv,
+SM metrics (full),CaST-2/GO/anc_f1_micro,0.172,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),\quad + routing/HPO/feasible_two_level__hits5,0.5586,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + routing/HPO/feasible_two_level__rr,0.3812,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + routing/HPO/anc_f1_micro,0.208,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),\quad + routing/DO/feasible_two_level__hits5,0.4787,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + routing/DO/feasible_two_level__rr,0.3325,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + routing/DO/anc_f1_micro,0.139,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),\quad + routing/GO/feasible_two_level__hits5,0.4744,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + routing/GO/feasible_two_level__rr,0.3321,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + routing/GO/anc_f1_micro,0.178,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),\quad + oracle/HPO/oracle_two_level__hits5,0.5645,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + oracle/HPO/oracle_two_level__rr,0.3882,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + oracle/HPO/anc_f1_micro,0.207,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),\quad + oracle/DO/oracle_two_level__hits5,0.4806,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + oracle/DO/oracle_two_level__rr,0.3302,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + oracle/DO/anc_f1_micro,0.139,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM metrics (full),\quad + oracle/GO/oracle_two_level__hits5,0.5076,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + oracle/GO/oracle_two_level__rr,0.3621,phase2_6/ladder_perquery.csv,
+SM metrics (full),\quad + oracle/GO/anc_f1_micro,0.179,phase2_6/ladder_perquery.csv,micro-averaged over 5 seeds
+SM strata (inductive),HPO/ALL/euclid_text__hits10,0.5506,phase2_6/ladder_perquery.csv,
+SM strata (inductive),HPO/ALL/bm25,0.4265,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/ALL/bm25_dense_const,0.5957,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/ALL/alpha_const__hits10,0.6451,phase2_6/ladder_perquery.csv,
+SM strata (inductive),HPO/ALL/triple_const,0.7049,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/L-sub/euclid_text__hits10,0.6826,phase2_6/ladder_perquery.csv,
+SM strata (inductive),HPO/L-sub/bm25,0.6964,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/L-sub/bm25_dense_const,0.8042,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/L-sub/alpha_const__hits10,0.7076,phase2_6/ladder_perquery.csv,
+SM strata (inductive),HPO/L-sub/triple_const,0.8594,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/L-part/euclid_text__hits10,0.6601,phase2_6/ladder_perquery.csv,
+SM strata (inductive),HPO/L-part/bm25,0.5555,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/L-part/bm25_dense_const,0.7336,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/L-part/alpha_const__hits10,0.7464,phase2_6/ladder_perquery.csv,
+SM strata (inductive),HPO/L-part/triple_const,0.8270,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/L-zero/euclid_text__hits10,0.2782,phase2_6/ladder_perquery.csv,
+SM strata (inductive),HPO/L-zero/bm25,0.0503,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/L-zero/bm25_dense_const,0.2321,phase2_6/fusion_perquery.csv,
+SM strata (inductive),HPO/L-zero/alpha_const__hits10,0.4223,phase2_6/ladder_perquery.csv,
+SM strata (inductive),HPO/L-zero/triple_const,0.3971,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/ALL/euclid_text__hits10,0.4126,phase2_6/ladder_perquery.csv,
+SM strata (inductive),DO/ALL/bm25,0.3695,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/ALL/bm25_dense_const,0.4836,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/ALL/alpha_const__hits10,0.5635,phase2_6/ladder_perquery.csv,
+SM strata (inductive),DO/ALL/triple_const,0.6344,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/L-sub/euclid_text__hits10,0.4887,phase2_6/ladder_perquery.csv,
+SM strata (inductive),DO/L-sub/bm25,0.4834,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/L-sub/bm25_dense_const,0.5843,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/L-sub/alpha_const__hits10,0.6643,phase2_6/ladder_perquery.csv,
+SM strata (inductive),DO/L-sub/triple_const,0.7653,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/L-part/euclid_text__hits10,0.5438,phase2_6/ladder_perquery.csv,
+SM strata (inductive),DO/L-part/bm25,0.4991,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/L-part/bm25_dense_const,0.6604,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/L-part/alpha_const__hits10,0.6611,phase2_6/ladder_perquery.csv,
+SM strata (inductive),DO/L-part/triple_const,0.7556,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/L-zero/euclid_text__hits10,0.1636,phase2_6/ladder_perquery.csv,
+SM strata (inductive),DO/L-zero/bm25,0.0551,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/L-zero/bm25_dense_const,0.1515,phase2_6/fusion_perquery.csv,
+SM strata (inductive),DO/L-zero/alpha_const__hits10,0.3018,phase2_6/ladder_perquery.csv,
+SM strata (inductive),DO/L-zero/triple_const,0.2996,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/ALL/euclid_text__hits10,0.4259,phase2_6/ladder_perquery.csv,
+SM strata (inductive),GO/ALL/bm25,0.3623,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/ALL/bm25_dense_const,0.4586,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/ALL/alpha_const__hits10,0.5304,phase2_6/ladder_perquery.csv,
+SM strata (inductive),GO/ALL/triple_const,0.6094,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/L-sub/euclid_text__hits10,0.6786,phase2_6/ladder_perquery.csv,
+SM strata (inductive),GO/L-sub/bm25,0.6463,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/L-sub/bm25_dense_const,0.7393,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/L-sub/alpha_const__hits10,0.7177,phase2_6/ladder_perquery.csv,
+SM strata (inductive),GO/L-sub/triple_const,0.8259,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/L-part/euclid_text__hits10,0.4553,phase2_6/ladder_perquery.csv,
+SM strata (inductive),GO/L-part/bm25,0.3566,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/L-part/bm25_dense_const,0.4952,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/L-part/alpha_const__hits10,0.5514,phase2_6/ladder_perquery.csv,
+SM strata (inductive),GO/L-part/triple_const,0.6382,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/L-zero/euclid_text__hits10,0.0698,phase2_6/ladder_perquery.csv,
+SM strata (inductive),GO/L-zero/bm25,0.0114,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/L-zero/bm25_dense_const,0.0578,phase2_6/fusion_perquery.csv,
+SM strata (inductive),GO/L-zero/alpha_const__hits10,0.2674,phase2_6/ladder_perquery.csv,
+SM strata (inductive),GO/L-zero/triple_const,0.2996,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/ALL/euclid_text__hits10,0.5464,phase2_6/ladder_perquery.csv,
+SM strata (full),HPO/ALL/bm25,0.4213,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/ALL/bm25_dense_const,0.5894,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/ALL/alpha_const__hits10,0.6650,phase2_6/ladder_perquery.csv,
+SM strata (full),HPO/ALL/triple_const,0.7371,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/L-sub/euclid_text__hits10,0.6712,phase2_6/ladder_perquery.csv,
+SM strata (full),HPO/L-sub/bm25,0.6914,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/L-sub/bm25_dense_const,0.8038,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/L-sub/alpha_const__hits10,0.7363,phase2_6/ladder_perquery.csv,
+SM strata (full),HPO/L-sub/triple_const,0.9176,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/L-part/euclid_text__hits10,0.6591,phase2_6/ladder_perquery.csv,
+SM strata (full),HPO/L-part/bm25,0.5486,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/L-part/bm25_dense_const,0.7297,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/L-part/alpha_const__hits10,0.7669,phase2_6/ladder_perquery.csv,
+SM strata (full),HPO/L-part/triple_const,0.8629,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/L-zero/euclid_text__hits10,0.2720,phase2_6/ladder_perquery.csv,
+SM strata (full),HPO/L-zero/bm25,0.0481,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/L-zero/bm25_dense_const,0.2181,phase2_6/fusion_perquery.csv,
+SM strata (full),HPO/L-zero/alpha_const__hits10,0.4369,phase2_6/ladder_perquery.csv,
+SM strata (full),HPO/L-zero/triple_const,0.4101,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/ALL/euclid_text__hits10,0.4099,phase2_6/ladder_perquery.csv,
+SM strata (full),DO/ALL/bm25,0.3722,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/ALL/bm25_dense_const,0.4778,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/ALL/alpha_const__hits10,0.5856,phase2_6/ladder_perquery.csv,
+SM strata (full),DO/ALL/triple_const,0.6596,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/L-sub/euclid_text__hits10,0.4917,phase2_6/ladder_perquery.csv,
+SM strata (full),DO/L-sub/bm25,0.4945,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/L-sub/bm25_dense_const,0.5842,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/L-sub/alpha_const__hits10,0.6924,phase2_6/ladder_perquery.csv,
+SM strata (full),DO/L-sub/triple_const,0.8004,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/L-part/euclid_text__hits10,0.5366,phase2_6/ladder_perquery.csv,
+SM strata (full),DO/L-part/bm25,0.4926,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/L-part/bm25_dense_const,0.6489,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/L-part/alpha_const__hits10,0.6882,phase2_6/ladder_perquery.csv,
+SM strata (full),DO/L-part/triple_const,0.7930,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/L-zero/euclid_text__hits10,0.1551,phase2_6/ladder_perquery.csv,
+SM strata (full),DO/L-zero/bm25,0.0514,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/L-zero/bm25_dense_const,0.1404,phase2_6/fusion_perquery.csv,
+SM strata (full),DO/L-zero/alpha_const__hits10,0.3085,phase2_6/ladder_perquery.csv,
+SM strata (full),DO/L-zero/triple_const,0.2956,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/ALL/euclid_text__hits10,0.4327,phase2_6/ladder_perquery.csv,
+SM strata (full),GO/ALL/bm25,0.3668,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/ALL/bm25_dense_const,0.4657,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/ALL/alpha_const__hits10,0.5701,phase2_6/ladder_perquery.csv,
+SM strata (full),GO/ALL/triple_const,0.6375,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/L-sub/euclid_text__hits10,0.7003,phase2_6/ladder_perquery.csv,
+SM strata (full),GO/L-sub/bm25,0.6667,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/L-sub/bm25_dense_const,0.7617,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/L-sub/alpha_const__hits10,0.7890,phase2_6/ladder_perquery.csv,
+SM strata (full),GO/L-sub/triple_const,0.8651,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/L-part/euclid_text__hits10,0.4546,phase2_6/ladder_perquery.csv,
+SM strata (full),GO/L-part/bm25,0.3498,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/L-part/bm25_dense_const,0.4959,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/L-part/alpha_const__hits10,0.6037,phase2_6/ladder_perquery.csv,
+SM strata (full),GO/L-part/triple_const,0.6594,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/L-zero/euclid_text__hits10,0.0675,phase2_6/ladder_perquery.csv,
+SM strata (full),GO/L-zero/bm25,0.0106,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/L-zero/bm25_dense_const,0.0537,phase2_6/fusion_perquery.csv,
+SM strata (full),GO/L-zero/alpha_const__hits10,0.2505,phase2_6/ladder_perquery.csv,
+SM strata (full),GO/L-zero/triple_const,0.3224,phase2_6/fusion_perquery.csv,
+SM theta,defaultNone/HPO/L-sub,14.8\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,defaultNone/HPO/L-part,59.5\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,defaultNone/HPO/L-zero,25.8\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,defaultNone/DO/L-sub,47.2\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,defaultNone/DO/L-part,29.2\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,defaultNone/DO/L-zero,23.6\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,defaultNone/GO/L-sub,35.1\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,defaultNone/GO/L-part,59.5\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,defaultNone/GO/L-zero,5.4\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,adaptive0.02/HPO/L-sub,14.8\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,adaptive0.02/HPO/L-part,55.1\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,adaptive0.02/HPO/L-zero,30.1\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,adaptive0.02/DO/L-sub,47.2\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,adaptive0.02/DO/L-part,24.6\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,adaptive0.02/DO/L-zero,28.2\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,adaptive0.02/GO/L-sub,35.1\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,adaptive0.02/GO/L-part,36.2\%,phase2/_t224_strata_sensitivity.csv,
+SM theta,adaptive0.02/GO/L-zero,28.7\%,phase2/_t224_strata_sensitivity.csv,
+SM efficiency,"Text encoding (CPU, batch 1)",13.9213,phase2/efficiency_v2_wide.csv,
+SM efficiency,"Text encoding (GPU, batch 1)",21.1284,phase2/efficiency_v2_wide.csv,
+SM efficiency,Euclidean$\to$structure adapter,0.0119,phase2/efficiency_v2_wide.csv,
+SM efficiency,"ANN retrieval, $L=200$",0.2670,phase2/efficiency_v2_wide.csv,
+SM efficiency,"Rerank, $L=200$",0.0218,phase2/efficiency_v2_wide.csv,
+SM efficiency,Retrieval end-to-end (no encoding),1.7489,phase2/efficiency_v2_wide.csv,
+SM efficiency,"Retrieval end-to-end, p95",2.1353,phase2/efficiency_v2_wide.csv,
+SM efficiency,true end-to-end,15.670,phase2/efficiency_v2_wide.csv,enc_cpu_b1 + e2e_soft_L200
+SM Q-E,$\alpha=1$ (structure only)/HPO/mrr,0.024,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,$\alpha=1$ (structure only)/HPO/hits1,0.010,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,$\alpha=1$ (structure only)/DO/mrr,0.024,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,$\alpha=1$ (structure only)/DO/hits1,0.012,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,$\alpha=1$ (structure only)/GO/mrr,0.008,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,$\alpha=1$ (structure only)/GO/hits1,0.003,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,gate working point/HPO/mrr,0.986,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,gate working point/HPO/hits1,0.977,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,gate working point/DO/mrr,0.990,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,gate working point/DO/hits1,0.985,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,gate working point/GO/mrr,0.999,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,gate working point/GO/hits1,0.998,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,\textbf{$\alpha_{\text{Q-E}}=0$ (CaST)}/HPO/mrr,0.998,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,\textbf{$\alpha_{\text{Q-E}}=0$ (CaST)}/HPO/hits1,0.998,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,\textbf{$\alpha_{\text{Q-E}}=0$ (CaST)}/DO/mrr,1.000,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,\textbf{$\alpha_{\text{Q-E}}=0$ (CaST)}/DO/hits1,1.000,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,\textbf{$\alpha_{\text{Q-E}}=0$ (CaST)}/GO/mrr,1.000,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM Q-E,\textbf{$\alpha_{\text{Q-E}}=0$ (CaST)}/GO/hits1,1.000,phase2_5/qe_fullscale.csv,"retention, pooled 3 seeds"
+SM families,GO/Margin (Lorentz)/all,0.237,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Margin (Lorentz)/L-sub,0.230,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Margin (Lorentz)/L-part,0.172,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Margin (Lorentz)/L-zero,0.328,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Margin (Euclid.\ twin)/all,0.253,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Margin (Euclid.\ twin)/L-sub,0.249,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Margin (Euclid.\ twin)/L-part,0.192,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Margin (Euclid.\ twin)/L-zero,0.334,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/TransE-style/all,0.151,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/TransE-style/L-sub,0.164,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/TransE-style/L-part,0.098,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/TransE-style/L-zero,0.203,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Random walk (DeepWalk)/all,0.093,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Random walk (DeepWalk)/L-sub,0.114,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Random walk (DeepWalk)/L-part,0.076,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Random walk (DeepWalk)/L-zero,0.090,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Dense text/all,0.405,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Dense text/L-sub,0.654,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Dense text/L-part,0.432,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM families,GO/Dense text/L-zero,0.066,phase2_5/rwalk_go.csv,mean over 3 seeds
+SM threshold,GO/full,"baseline=0.066, d*=32/64",phase2_5/go_capacity_threshold.md,section 5b
+SM threshold,GO/5k,"baseline=0.1, d*=64/64",phase2_5/go_capacity_threshold.md,section 5b
+SM threshold,DO/5k,"baseline=0.13, d*=128/128",phase2_5/go_capacity_threshold.md,section 5b
+SM threshold,DO/full,"baseline=0.144, d*=128/128",phase2_5/go_capacity_threshold.md,section 5b
+SM threshold,HPO/full,"baseline=0.253, d*=256/256",phase2_5/go_capacity_threshold.md,section 5b
+SM threshold,HPO/5k,"baseline=0.295, d*=256/256",phase2_5/go_capacity_threshold.md,section 5b
+SM radius,HPO/lorentz/d32/R0.5,"max=1.259, frac_exceed=0.999",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d32/R1,"max=1.292, frac_exceed=0.440",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d32/R1.5,"max=1.294, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d32/R2,"max=1.294, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d32/R3,"max=1.294, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d32/R5,"max=1.294, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d256/R0.5,"max=2.113, frac_exceed=1.000",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d256/R1,"max=2.284, frac_exceed=1.000",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d256/R1.5,"max=2.380, frac_exceed=0.968",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d256/R2,"max=2.438, frac_exceed=0.424",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d256/R3,"max=2.465, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,HPO/lorentz/d256/R5,"max=2.465, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,HPO/euclidean/d32/R1,"max=1.317, frac_exceed=0.470",phase2/radius_sweep_v2.csv,
+SM radius,HPO/euclidean/d32/R3,"max=1.319, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,HPO/euclidean/d256/R1,"max=2.388, frac_exceed=1.000",phase2/radius_sweep_v2.csv,
+SM radius,HPO/euclidean/d256/R3,"max=2.559, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d32/R0.5,"max=1.623, frac_exceed=1.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d32/R1,"max=1.670, frac_exceed=0.652",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d32/R1.5,"max=1.689, frac_exceed=0.034",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d32/R2,"max=1.691, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d32/R3,"max=1.691, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d32/R5,"max=1.691, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d256/R0.5,"max=2.067, frac_exceed=1.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d256/R1,"max=2.251, frac_exceed=1.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d256/R1.5,"max=2.435, frac_exceed=0.996",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d256/R2,"max=2.561, frac_exceed=0.576",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d256/R3,"max=2.633, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/lorentz/d256/R5,"max=2.633, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/euclidean/d32/R1,"max=1.719, frac_exceed=0.645",phase2/radius_sweep_v2.csv,
+SM radius,DO/euclidean/d32/R3,"max=1.749, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/euclidean/d256/R1,"max=2.293, frac_exceed=1.000",phase2/radius_sweep_v2.csv,
+SM radius,DO/euclidean/d256/R3,"max=2.862, frac_exceed=0.000",phase2/radius_sweep_v2.csv,
+SM alpha,HPO/inductive/a=0.0,0.5505,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/inductive/a=0.05,0.5715,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/inductive/a=0.1,0.5914,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/inductive/a=0.15,0.6082,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/inductive/a=0.2,0.6214,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/inductive/a=0.3,0.6418,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/inductive/a=0.4,0.6438,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/inductive/a=0.5,0.6225,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/inductive/a=0.7,0.5011,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/inductive/a=0.9,0.3464,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/inductive/a=1.0,0.2841,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=0.0,0.5464,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=0.05,0.5742,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=0.1,0.6005,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=0.15,0.6233,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=0.2,0.6400,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=0.3,0.6651,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=0.4,0.6644,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=0.5,0.6318,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=0.7,0.4836,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=0.9,0.3539,phase2_6/alpha_sensitivity.csv,
+SM alpha,HPO/full/a=1.0,0.3066,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=0.0,0.4125,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=0.05,0.4384,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=0.1,0.4665,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=0.15,0.4928,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=0.2,0.5159,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=0.3,0.5483,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=0.4,0.5656,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=0.5,0.5550,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=0.7,0.4675,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=0.9,0.3850,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/inductive/a=1.0,0.3469,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=0.0,0.4099,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=0.05,0.4439,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=0.1,0.4727,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=0.15,0.5065,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=0.2,0.5319,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=0.3,0.5720,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=0.4,0.5855,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=0.5,0.5700,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=0.7,0.4790,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=0.9,0.4000,phase2_6/alpha_sensitivity.csv,
+SM alpha,DO/full/a=1.0,0.3663,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=0.0,0.4259,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=0.05,0.4432,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=0.1,0.4610,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=0.15,0.4769,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=0.2,0.4920,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=0.3,0.5188,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=0.4,0.5347,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=0.5,0.5261,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=0.7,0.4146,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=0.9,0.2971,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/inductive/a=1.0,0.2535,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=0.0,0.4327,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=0.05,0.4541,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=0.1,0.4737,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=0.15,0.4949,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=0.2,0.5166,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=0.3,0.5505,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=0.4,0.5701,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=0.5,0.5541,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=0.7,0.4191,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=0.9,0.3054,phase2_6/alpha_sensitivity.csv,
+SM alpha,GO/full/a=1.0,0.2650,phase2_6/alpha_sensitivity.csv,
+prose (Abstract / Intro / Results),capacity moves the quantity 0.08 -> 0.42,0.078 -> 0.364,phase2/capacity_indexability.csv,"CORRECTED to 0.08 -> 0.36. 0.42 is the random-walk family's d=256 value, not the margin branch"
+prose (Abstract / Intro / Results),geometry term never exceeds 0.031,aggregate 0.0319; L-zero 0.0384,phase2/capacity_indexability.csv,"CORRECTED to 0.032 and scoped to the aggregate. unscoped the bound is 0.045 (DO, L-part, d=256, seed-aggregated matrix)"
+prose (Abstract),0.705 / 0.634 / 0.609 (CaST-3),0.705 / 0.634 / 0.609,phase2_6/fusion_perquery.csv,MATCH. 
+prose (Abstract),0.551 / 0.413 / 0.426 (dense text),0.551 / 0.413 / 0.426,phase2_6/ladder_perquery.csv,MATCH. 
+prose (Abstract / Intro),+0.285 / +0.152 / +0.262 (recalibration step),+0.285 / +0.152 / +0.262,phase2_6/ladder_perquery.csv,MATCH. 
+prose (Abstract / Intro),+0.049 / +0.080 / +0.072 (over BM25+dense),+0.049 / +0.080 / +0.072,"phase2_6/{ladder,fusion}_perquery.csv",MATCH. 
+prose (Abstract / Intro / Results),later refinements add at most 0.033 IN TOTAL,"largest single rung +0.0333; largest cumulative +0.0489 (GO), +0.0078 (HPO/DO)",phase2_6/ladder_perquery.csv,"CORRECTED: 'no single refinement adds more than 0.033'. the cumulative figure on GO is +0.049, so 'in total' was false"
+prose (Conclusion),no later refinement adds more than 0.033,largest single rung +0.0333,phase2_6/ladder_perquery.csv,"MATCH. correct as written (single, not cumulative)"
+prose (Abstract / Intro),"posterior saturates near 0.89, optimum 0.4","val-selected optimum per ontology: {'hpo': np.float64(0.4), 'do': np.float64(0.4), 'go': np.float64(0.4)}",phase2_6/alpha_sensitivity.csv; phase2_5/routing_stratum.md,MATCH. 
+prose (Discussion / Results),sweeping the weight moves Hits@10 by 0.28-0.31,"spans 0.219-0.360 (HPO 0.360, DO 0.219, GO 0.281)",phase2_6/alpha_sensitivity.csv,CORRECTED to 0.22-0.36. 
+prose (Related Work),18.7% (HPO) and 38.2% (DO) multi-parent,18.70% / 38.18%,phase2/_t224_ontology_stats_raw.csv,MATCH. 
+prose (Discussion),"Q-E routing preserves 99.85-100%, against 0.3-7.1% without",quam_hard MRR 99.85-100.00%; quam_no_gate 0.18-7.06% over MRR/H@1/H@10,phase2_5/qe_fullscale.csv,"MATCH. the 99.85-100% figure is MRR only; the 0.3-7.1% range spans all three metrics (exact 0.18-7.06), so the two ends are not the same metric -- worth a footnote"
+prose (Discussion / Method / Results),|Delta| <= 0.005 (recalibrated gate vs constant),0.0013 / 0.0042 / 0.0046,phase2_6/ladder_perquery.csv,MATCH. 
+prose (Discussion / Results),fusion alone is worth +0.033-0.071,+0.045 / +0.071 / +0.033,"phase2_6/{fusion,ladder}_perquery.csv",MATCH. 
+prose (Discussion / Results),HPO L-zero: structure beats BM25 by +0.189,+0.1902,"phase2_6/{ladder,fusion}_perquery.csv",MATCH (rounds to +0.190). 
+prose (Discussion / Results),"HPO L-zero: structure does NOT beat dense text (+0.007, 0/5)","+0.007, 0/5 Holm (5 seeds: +0.034/+0.007/+0.008/-0.005/-0.009)",phase2_5/seeds5_topup.csv; go_capacity_threshold.md S2,MATCH. 
