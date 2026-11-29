@@ -6,10 +6,11 @@ message: >-
 title: "CaST: Calibrated Structure–Text Retrieval for Biomedical Ontologies"
 abstract: >-
   Replication package for CaST. Separates ontology grounding into
-  known-ontology navigation and unseen-concept placement, and evaluates both
-  under two exposure-controlled protocols. Within the inherited weighting
-  ladder, fusion-scale calibration rather than representation geometry
-  determines performance.
+  known-ontology navigation and unseen-concept placement, and reports results
+  under two exposure-controlled protocols: edge holdout, which keeps the concept
+  and removes the answering edge, and inductive, which removes the concept
+  itself. Within the inherited weighting ladder, fusion-scale calibration rather
+  than representation geometry determines performance.
 type: software
 version: v1.1-jbhi-r2
 license: MIT

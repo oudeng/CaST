@@ -139,7 +139,7 @@ regen_out/         written by exp_basic/regen_main_floats.py; ignored by git
 > **Why the package is called `hyem`.** The system was developed under an earlier
 > name. The Python package and the file names inside the archived artifacts still use
 > it, because those identifiers are load-bearing links between this code and the
-> archived artefacts — renaming them would orphan the released results for no
+> archived artifacts — renaming them would orphan the released results for no
 > scientific gain. They are identifiers, not a claim about the method.
 
 ## 5. Reproduction pitfalls
@@ -207,9 +207,9 @@ snapshot and `MANIFEST.tsv`. `README_ARTIFACTS.md` in the record gives the layou
 the archives and the commands to verify and extract them. `RELEASE_NOTES.md` in the
 record lists what was wrong in v1.0 of the record (`10.5281/zenodo.21737346`).
 
-## 8. Licence and citation
+## 8. License and citation
 
-Released under the MIT licence (see `LICENSE`).
+Released under the MIT license (see `LICENSE`).
 
 The paper is manuscript JBHI-00881-2026, submitted to the IEEE Journal of Biomedical
 and Health Informatics. `CITATION.cff` gives it as the preferred citation and lists the
