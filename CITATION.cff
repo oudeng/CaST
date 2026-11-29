@@ -1,41 +1,60 @@
 cff-version: 1.2.0
 message: >-
-  If you use this software or the archived artefacts, please cite them as below.
-  The accompanying paper is under review; this entry will be updated when it
-  appears.
-title: "CaST: Calibrated Structure-Text Retrieval for Biomedical Ontologies"
+  If you use this software or the archived artifacts, please cite the paper
+  described under preferred-citation. It is manuscript JBHI-00881-2026,
+  submitted to the IEEE Journal of Biomedical and Health Informatics.
+title: "CaST: Calibrated Structure–Text Retrieval for Biomedical Ontologies"
 abstract: >-
   Replication package for CaST. Separates ontology grounding into
-  known-ontology navigation and unseen-concept placement, introduces two
-  leakage-free evaluation protocols, and shows that calibration of the fusion
-  weight rather than the geometry of the structural embedding determines
-  retrieval performance.
+  known-ontology navigation and unseen-concept placement, and evaluates both
+  under two exposure-controlled protocols. Within the inherited weighting
+  ladder, fusion-scale calibration rather than representation geometry
+  determines performance.
 type: software
-version: v1.0-jbhi-r1
+version: v1.1-jbhi-r2
 license: MIT
 repository-code: "https://github.com/oudeng/CaST"
 authors:
   - family-names: Deng
     given-names: Ou
     affiliation: Waseda University
-    # orcid: "https://orcid.org/0000-0000-0000-0000"   # first author to fill in
-  - family-names: Nishimura
-    given-names: Shoji
-    affiliation: Waseda University
-  - family-names: Ogihara
-    given-names: Atsushi
-    affiliation: Waseda University
-  - family-names: Jin
-    given-names: Qun
-    affiliation: Waseda University
+    orcid: "https://orcid.org/0000-0003-1172-1789"
 keywords:
   - biomedical ontologies
   - ontology grounding
   - hybrid retrieval
   - score calibration
   - evaluation methodology
+preferred-citation:
+  type: unpublished
+  title: "CaST: Calibrated Structure–Text Retrieval for Biomedical Ontologies"
+  authors:
+    - family-names: Deng
+      given-names: Ou
+      affiliation: Waseda University
+      orcid: "https://orcid.org/0000-0003-1172-1789"
+    - family-names: Nishimura
+      given-names: Shoji
+      affiliation: Waseda University
+      orcid: "https://orcid.org/0000-0001-5975-2002"
+    - family-names: Ogihara
+      given-names: Atsushi
+      affiliation: Waseda University
+      orcid: "https://orcid.org/0000-0002-3049-3446"
+    - family-names: Jin
+      given-names: Qun
+      affiliation: Waseda University
+      orcid: "https://orcid.org/0000-0002-1325-4275"
+  year: 2026
+  status: submitted
+  notes: "Manuscript JBHI-00881-2026, submitted to the IEEE Journal of Biomedical and Health Informatics."
 references:
   - type: data
-    title: "CaST: trained artefacts for the JBHI R1 submission"
-    doi: 10.5281/zenodo.21737346
-    version: v1.0-jbhi-r1
+    title: 'CaST: trained artifacts and code snapshot for "Calibrated Structure–Text Retrieval for Biomedical Ontologies"'
+    authors:
+      - family-names: Deng
+        given-names: Ou
+        affiliation: Waseda University
+        orcid: "https://orcid.org/0000-0003-1172-1789"
+    doi: 10.5281/zenodo.24648267
+    version: v1.1-jbhi-r2

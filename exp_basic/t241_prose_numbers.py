@@ -23,7 +23,7 @@ number of decimals, equals it. Prose writes 0.983 for 0.98346; requiring exact
 equality would fail every rounded figure, and comparing at full precision would
 pass anything.
 
-    cd code_HyEm && python exp_basic/t241_prose_numbers.py [--surface main|sm|letter]
+    cd code_HyEm && python exp_basic/t241_prose_numbers.py [--surface main|sm|letter|letter_r2]
 
 Writes reports/phase24/prose_number_audit.csv.
 """
@@ -64,6 +64,16 @@ ROOT = _resolve_root()
 MAIN = ROOT / "paper_JBHI_R1" / "main" / "sections"
 SM = ROOT / "paper_JBHI_R1" / "SM" / "sections"
 LETTER = ROOT / "submission" / "03_response" / "JBHI-00881-2026_R1_response.md"
+# The second-round letters are a surface of
+# their own, `letter_r2`: the response and the cover letter. The surface
+# `letter` above stays the submitted R1 response -- an archive file
+# whose verdicts this change must not move -- so nothing that reads `letter`
+# sees the new files. The gate rule is the R1 letter's (in_scope): a value no
+# provenance row matches and a quantity written as an English word go to a
+# person; the rest is confirmed in one batch. A file that does not exist is left
+# out of the surface rather than failing the run.
+LETTER_R2_FILES = (ROOT / "submission" / "03_response" / "JBHI-00881-2026_R2_response.md",
+                   ROOT / "submission" / "00_cover_letter" / "cover_letter_R2.md")
 PROV = ROOT / "reports" / "phase24" / "claims_provenance_v2.csv"
 WL = Path(__file__).resolve().parent / "prose_number_whitelist.json"
 OUT = ROOT / "reports" / "phase24"
@@ -80,6 +90,12 @@ STRIP = [
     (re.compile(r"\\(?:input|include|includegraphics)(?:\[[^]]*\])?\{[^}]*\}"), " "),
     (re.compile(r"\\url\{[^}]*\}"), " "),
     (re.compile(r"\\texttt\{[^}]*\}"), " "),
+    # NUM refuses a digit that follows a letter, so a
+    # number glued to \pm -- "$\pm0.047$" -- was never tokenised, never audited and
+    # never signed. Separate the two. Only \pm is handled here on purpose: the same
+    # gap swallows numbers glued to \le, \approx and \times (nine more on the live
+    # surfaces when this was added), and opening those is a sign-off round of its own.
+    (re.compile(r"\\pm(?=[\d.])"), r"\\pm "),
 ]
 
 NUM = re.compile(r"(?<![\w.])([+-]?\d{1,3}(?:[,{]?,?\}?\d{3})*(?:\.\d+)?)(?![\w])")
@@ -220,6 +236,17 @@ def literals(txt: str) -> list[tuple[str, float, int, str, str, str, int, int, s
 STRICT_FILES = {"00_abstract.tex", "01_intro.tex", "08_conclusion.tex",
                 "06_results.tex"}
 SIGNOFF = ROOT / "reports" / "phase51" / "signoff.csv"
+# Signatures whose number a later patch replaced. signoff.csv itself is
+# never edited for this; the annotation lives beside it.
+SUPERSEDED = ROOT / "reports" / "phase51" / "signoff_superseded.csv"
+
+
+def superseded_keys() -> set:
+    """(location, literal, occurrence) of every signature annotated as superseded."""
+    if not SUPERSEDED.exists():
+        return set()
+    d = pd.read_csv(SUPERSEDED, dtype=str, keep_default_na=False)
+    return {(r.location, r.literal, int(r.occurrence)) for r in d.itertuples()}
 
 
 # T64.1 -- quantities that stay in the human queue even after they resolve.
@@ -266,11 +293,12 @@ def in_scope(surface: str, fname: str, kind: str, literal: str = "") -> bool:
               shown to catch both. Putting 111 more rows in front of a person to
               catch what a comparison catches is how a queue stops being read.
     """
-    if literal in PINNED and surface in ("main", "sm", "letter"):
+    if literal in PINNED and surface in ("main", "sm", "letter", "letter_r2"):
         return True
     if surface == "main":
         return fname in STRICT_FILES
-    if surface in ("sm", "letter"):
+    # letter_r2: the R1 letter's rule
+    if surface in ("sm", "letter", "letter_r2"):
         return kind in ("unregistered", "word")
     return False
 
@@ -329,6 +357,10 @@ def surfaces(which: str | None) -> dict[str, dict[str, str]]:
                      for p in sorted(SM.glob("*.tex"))}
     if which in (None, "letter"):
         out["letter"] = {LETTER.name: LETTER.read_text(encoding="utf-8")}
+    if which in (None, "letter_r2"):
+        r2 = {p.name: p.read_text(encoding="utf-8") for p in LETTER_R2_FILES if p.exists()}
+        if r2:
+            out["letter_r2"] = r2
     return out
 
 
@@ -406,7 +438,7 @@ def _span(txt: str, j: int) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--surface", choices=["main", "sm", "letter"])
+    ap.add_argument("--surface", choices=["main", "sm", "letter", "letter_r2"])
     ap.add_argument("--strict-sections", action="store_true",
                     help="in the abstract, introduction and conclusion, a match "
                          "against a current row is not enough: the verdict becomes "
@@ -701,7 +733,9 @@ def main() -> int:
     # T30.2 acceptance, per the Phase 28 recommendation: a failure count invites
     # padding, whereas "no superseded value survives anywhere" is what the review
     # actually cares about.
-    sup_left = df[(df.verdict == "superseded") & df.surface.isin(["main", "letter"])]
+    # A superseded value in a second-round letter fails the same way
+    sup_left = df[(df.verdict == "superseded")
+                  & df.surface.isin(["main", "letter", "letter_r2"])]
     warns = df[df.verdict == "warn-ambiguous"]
     need = df[df.verdict == "needs-signoff"]
     # T103.2 -- the binding has to apply to EVERY signed row, not only to the
@@ -742,6 +776,21 @@ def main() -> int:
         if UNBOUND:
             print(f"[prose] unbound signatures (no signed_sentence_sha recorded, "
                   f"admitted): {len(UNBOUND)}")
+        # A signature whose (file, literal, occurrence) the surfaces no
+        # longer print is an orphan: the number it was given to has gone. Counted
+        # and named here so it cannot sit unseen in the ledger; reported only, never
+        # a gate term, and the exit code does not look at it. An orphan recorded in
+        # signoff_superseded.csv (with the patch that replaced it) is annotated.
+        _live_keys = set(zip(df.file.astype(str), df.literal.astype(str),
+                             df.occurrence.astype(int)))
+        _orph = sorted(k for k in SIGNED if k not in _live_keys)
+        _ann = superseded_keys()
+        print(f"[prose] orphan signatures (literal no longer printed; report only): "
+              f"{len(_orph)}, annotated in {SUPERSEDED.relative_to(ROOT)}: "
+              f"{sum(k in _ann for k in _orph)}")
+        for k in _orph:
+            if k not in _ann:
+                print(f"  .. {k[0]} `{k[1]}` occ={k[2]}  -- not annotated")
     # T69.6 -- the fifth internal review read our own log and made the point we
     # had not: "six checks passed" proves that no main/letter value hits a known
     # superseded row. It does not prove that every current number has been

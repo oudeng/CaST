@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-"""Phase 9 -- the five main-text tables and the data behind the two figures.
+"""The six main-text tables and the data behind the two figures.
 
-Everything is read from reports/phase8/*.csv; no number is typed here (iron
-rule 2). Each table also emits its source rows to
+Everything is read from the result CSVs named below; no number is typed here.
+Each table also emits its source rows to
 rewrite_package/data/main_tables/*.csv so the rewrite can quote a value and the
 next reviewer can check it in one step.
 
@@ -12,12 +12,14 @@ next reviewer can check it in one step.
              protocols, with stratum columns
   Table IV   weights: per-protocol constants, freezing cost, LOO transfer, RRF
   Table V    real mentions: coverage funnel, template effect, and the gate
+  Table VI   the two queries side by side; also writes its cell list
 
 Figures are drawn by t92_main_figs.py; this script writes their input CSVs.
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,10 +29,14 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from t251_common import REPO
 from t255_seeds5_routing import run_of
+# Table VI repeats two things the supplement's generator already
+# computes (the fusion counts, the seed-mean transfer cost) and writes a cell
+# list in the same form as the two new supplementary tables. One definition each.
+from t93_sm_tables import Cells, WORD, fusion_counts, loo5_means, opnd
 
 import json as _json
-# T76.6 -- these were server absolute paths. Decision 19 publishes the repository,
-# and README section 11 forbids shipping a server path, username or credential.
+# T76.6 -- these were server absolute paths. The repository is published,
+# so it must not ship a server path, username or credential.
 # Paths are inputs, so the acceptance test is that every generated artefact is
 # byte-identical to the run before this edit.
 ROOT = REPO.parent            # REPO is code_HyEm/; the repository root is its parent
@@ -74,6 +80,72 @@ def f3(v):
 
 
 # --------------------------------------------------------------------------- #
+# Quantities more than one table prints. Table VI repeats cells of
+# Tables III and IV; each is computed here once and both tables call it.
+STRATA = ("L-sub", "L-part", "L-zero")
+# the main-result ladder: (system, row label, which file it is read from)
+LADDER = [("popularity", "Popularity (query-independent)", "ib"),
+          ("bm25", "BM25", "cf"), ("dense", "Dense text index", "cf"),
+          ("structure", r"Structure branch only ($w_H{=}1$)", "cf"),
+          ("bm25_dense", "BM25 + dense", "cf"),
+          ("knn_parent_vote", r"$k$-NN parent vote", "ib"),
+          ("traverse", "Traversal-only feature channel", "cf"),
+          ("cast2", r"\casttwo{}", "cf"), ("cast3", r"\castthree{}", "cf"),
+          (FINAL_SYS, r"\textbf{\cast{}}", "tc")]
+LADDER_FILES = {"ib": P8 / "inductive_baselines.csv",
+                "tc": P8 / "traverse_channel_design.csv",
+                "cf": P8 / "cast4_traverse_fusion.csv"}
+TASK_FILES = {"tc": P8 / "traverse_channel_design.csv",
+              "cf": P8 / "cast4_traverse_fusion.csv",
+              "tb": P8 / "traverse_baseline.csv",
+              "pb": P8 / "perprotocol_baselines.csv"}
+# Table tab:tasks' block: (system, row label, which file it is read from)
+TASK_BLOCK = [("dense", "Dense text index", "cf"),
+              ("cast3", r"\castthree{}", "pb"),
+              (FINAL_SYS, r"\textbf{\cast{}}", "tc"),
+              ("traverse_lex_cascade", r"Concept normalization + adjacency cascade", "tb")]
+
+
+def ladder_cell(S, sy, src, proto, layer, ds):
+    """One level of the main-result ladder; `src` names the file the system lives in."""
+    if src == "ib":
+        return val(lev(S["ib"], layer=layer, protocol=proto), sy, ds)
+    if src == "tc":
+        return val(lev(S["tc"], layer=layer, protocol=proto), sy, ds)
+    return val(lev(S["cf"][S["cf"]["mode"] == "frozen"], layer=layer, protocol=proto), sy, ds)
+
+
+def stratum_means(S, sy, src, proto="inductive"):
+    """Equal-weight mean of the three ontologies' stratum scores, one per stratum."""
+    return [np.nanmean([ladder_cell(S, sy, src, proto, L_, d) for d in DS])
+            for L_ in STRATA]
+
+
+def tasks_grid(T, proto):
+    """Table tab:tasks' block for one protocol, and its levels by system."""
+    def rows(key):
+        d = T[key][T[key]["mode"] == "frozen"] if key == "cf" else T[key]
+        return lev(d, layer="ALL", protocol=proto)
+    block = [(sy, nice, rows(key), "value") for sy, nice, key in TASK_BLOCK]
+    grid = {sy: [val(src, sy, x, col) for x in DS] for sy, _, src, col in block}
+    return block, grid
+
+
+def level_opnd(path, sy, proto, ds=None, layer="ALL", frozen=False, **kw):
+    """The recipe that names a level read by lev() and val(): one cell, or with
+    `ds=None` a system's cells on every ontology (to be aggregated)."""
+    cond = (["section == 'level'"] + (["mode == 'frozen'"] if frozen else [])
+            + [f"layer == '{layer}'", f"protocol == '{proto}'"]
+            + ([f"dataset == '{ds}'"] if ds else []) + [f"system == '{sy}'"])
+    return opnd(path, " and ".join(cond), "value", **kw)
+
+
+def final_contrast(pc, proto, base):
+    """Rows of the final system's paired contrast against `base` under one protocol."""
+    return pc[(pc.protocol == proto) & (pc.contrast == f"{FINAL_SYS} - {base}")]
+
+
+# --------------------------------------------------------------------------- #
 def table1():
     pop = pd.read_csv(P8 / "popularity_baseline.csv")
     sz = pd.read_csv(P8 / "lzero_sizes.csv")
@@ -95,8 +167,8 @@ def table1():
     share = {d: {L: float(fc[(fc.dataset == d) & (fc.layer == L)].n.iloc[0]) / tot[d]
                  for L in ("L-sub", "L-part", "L-zero")} for d in DS}
 
-    # T76.7 -- this row existed in the pre-Phase-9 Table I and was dropped when the
-    # table moved from t31_make_tables.py to this script. The response letter's R2-4
+    # T76.7 -- this row existed in an earlier Table I and was dropped when the
+    # table moved from t31_make_tables.py to this script. Text that quotes Table I
     # still cites it ("none of the 56% of HPO concepts that lie deeper (Table I)"),
     # so deleting it silently made a live citation point at nothing. Restored from the
     # same R1 pinned releases the rest of the table uses; measured page-neutral.
@@ -141,12 +213,9 @@ def table1():
 
 
 def table2():
-    tc = pd.read_csv(P8 / "traverse_channel_design.csv")
-    cf = pd.read_csv(P8 / "cast4_traverse_fusion.csv")
-    tb = pd.read_csv(P8 / "traverse_baseline.csv")
     # CaST-3 per protocol, like CaST-4: under `full` the two regimes disagree
     # (E rises, H falls), and this table's whole point is a per-protocol contrast.
-    pb = pd.read_csv(P8 / "perprotocol_baselines.csv")
+    T = {k: pd.read_csv(v) for k, v in TASK_FILES.items()}
     out = []
     L = [r"% GENERATED by exp_basic/t91_main_floats.py -- do not hand-edit.",
          r"\begin{table}[t]", r"\centering",
@@ -173,16 +242,8 @@ def table2():
         (r"\texttt{inductive}", "unseen-concept placement", "inductive"),
     ]
     for tag, task, proto in blocks:
-        d4 = lev(tc, layer="ALL", protocol=proto)
-        dc = lev(cf[cf["mode"] == "frozen"], layer="ALL", protocol=proto)
-        d3 = lev(pb, layer="ALL", protocol=proto)
-        db = lev(tb, layer="ALL", protocol=proto)
         L.append(r"\multicolumn{4}{l}{\emph{" + tag + ": " + task + r"}} \\")
-        block = [("dense", "Dense text index", dc, "value"),
-                 ("cast3", r"\castthree{}", d3, "value"),
-                 (FINAL_SYS, r"\textbf{\cast{}}", d4, "value"),
-                 ("traverse_lex_cascade", r"Concept normalization + adjacency cascade", db, "value")]
-        grid = {sy: [val(src, sy, x, col) for x in DS] for sy, _, src, col in block}
+        block, grid = tasks_grid(T, proto)
         # bold the best system per ontology, which is the comparison the table makes
         best = [np.nanmax([grid[sy][i] for sy in grid]) for i in range(len(DS))]
         for sy, nice, src, col in block:
@@ -206,31 +267,19 @@ def table2():
 
 
 def table3():
-    cf = pd.read_csv(P8 / "cast4_traverse_fusion.csv")
-    tc = pd.read_csv(P8 / "traverse_channel_design.csv")
+    S = {k: pd.read_csv(v) for k, v in LADDER_FILES.items()}
+    cf = S["cf"]
     # T10.2: CaST-4 is frozen per protocol, so the contrast against CaST-3 has to
     # be too. t102 re-ran CaST-2/CaST-3/BM25+dense through the identical selection;
     # CaST-2's and CaST-3's vectors come out identical to the global ones, so the
     # rows below are already on one convention and only the contrast moves.
     pc = pd.read_csv(P17 / "stats_final_system.csv")
-    ib = pd.read_csv(P8 / "inductive_baselines.csv")
     pop = pd.read_csv(P8 / "popularity_baseline.csv")
     rows, out = [], []
-    ORDER = [("popularity", "Popularity (query-independent)", "ib"),
-             ("bm25", "BM25", "cf"), ("dense", "Dense text index", "cf"),
-             ("structure", r"Structure branch only ($w_H{=}1$)", "cf"),
-             ("bm25_dense", "BM25 + dense", "cf"),
-             ("knn_parent_vote", r"$k$-NN parent vote", "ib"),
-             ("traverse", "Traversal-only feature channel", "cf"),
-             ("cast2", r"\casttwo{}", "cf"), ("cast3", r"\castthree{}", "cf"),
-             (FINAL_SYS, r"\textbf{\cast{}}", "tc")]
+    ORDER = LADDER
 
     def cell(sy, src, proto, layer, ds):
-        if src == "ib":
-            return val(lev(ib, layer=layer, protocol=proto), sy, ds)
-        if src == "tc":
-            return val(lev(tc, layer=layer, protocol=proto), sy, ds)
-        return val(lev(cf[cf["mode"] == "frozen"], layer=layer, protocol=proto), sy, ds)
+        return ladder_cell(S, sy, src, proto, layer, ds)
 
     # how much the two selection regimes actually differ for the weighted
     # comparators, measured rather than asserted
@@ -248,19 +297,34 @@ def table3():
     # table prints, checked cell by cell rather than asserted, and the caption
     # says so explicitly -- against the fusion rules in the supplement no rule
     # dominates, and that is a different sentence.
+    #
+    # The caption states the claim; the generator does not rewrite it. If the
+    # ladder stops supporting it -- a value cannot be read, or some row is not
+    # strictly below the final system in some column -- the table is not written.
+    # The final system's values are read from the file the ladder lists it in.
+    _src = {sy: src for sy, _n, src in ORDER}
     _grid = [(proto, d) for proto in ("edge_holdout", "inductive") for d in DS]
-    _fin = {k: cell(FINAL_SYS, "value", k[0], "ALL", k[1]) for k in _grid}
-    _beaten = [k for k in _grid
-               if any(cell(sy, src, k[0], "ALL", k[1]) >= _fin[k]
-                      for sy, _n, src in ORDER if sy != FINAL_SYS)]
+    _fin = {k: cell(FINAL_SYS, _src[FINAL_SYS], k[0], "ALL", k[1]) for k in _grid}
+    for (proto, d), v in _fin.items():
+        if not np.isfinite(v):
+            raise SystemExit(f"tab:main: the final system's {proto}/{DSN[d]} value cannot be "
+                             f"read from {LADDER_FILES[_src[FINAL_SYS]].name}; the table is not written")
+        for sy, _n, src in ORDER:
+            if sy == FINAL_SYS:
+                continue
+            o = cell(sy, src, proto, "ALL", d)
+            if not np.isfinite(o):
+                raise SystemExit(f"tab:main: {sy} {proto}/{DSN[d]} cannot be read from "
+                                 f"{LADDER_FILES[src].name}; the caption's claim cannot be "
+                                 f"checked, the table is not written")
+            if o >= v:
+                raise SystemExit(f"tab:main: {sy} is not below the final system on "
+                                 f"{proto}/{DSN[d]} ({o:.4f} against {v:.4f}); the caption says "
+                                 f"the final system leads every row, the table is not written")
     lead = (r"\cast{} leads every row of this ladder on all three ontologies under both "
-            r"protocols; against the fusion rules in the supplement no rule dominates"
-            if not _beaten else
-            r"\cast{} leads this ladder everywhere except " + ", ".join(
-                r"\texttt{" + pr.replace("_", r"\_") + "}/" + DSN[d]
-                for pr, d in _beaten))
+            r"protocols; against the fusion rules in the supplement no rule dominates")
 
-    _g = pc[(pc.protocol == "inductive") & (pc.contrast == f"{FINAL_SYS} - cast3")]
+    _g = final_contrast(pc, "inductive", "cast3")
     hpo_gap = float(_g[_g.ontology == "HPO"]["diff"].iloc[0])
     do_gap = float(_g[_g.ontology == "DO"]["diff"].iloc[0])
     L = [r"% GENERATED by exp_basic/t91_main_floats.py -- do not hand-edit.",
@@ -286,7 +350,7 @@ def table3():
          # This comment used to say the columns "pool the answerable queries",
          # which is query-weighted pooling and is not what the line below does.
          # The caption repeated it, so the caption contradicted its own column
-         # header ("mean over ontologies"). Phase 74's withdrawn disclaimer came
+         # header ("mean over ontologies"). An earlier, withdrawn disclaimer came
          # from the same place: a comment that describes an intention nobody
          # checked against the code, and that the next reader copies forward.
          r"\texttt{inductive} and average the three ontologies' stratum scores with "
@@ -303,34 +367,21 @@ def table3():
     for sy, nice, src in ORDER:
         eh = [cell(sy, src, "edge_holdout", "ALL", d) for d in DS]
         ind = [cell(sy, src, "inductive", "ALL", d) for d in DS]
-        strat = [np.nanmean([cell(sy, src, "inductive", L_, d) for d in DS])
-                 for L_ in ("L-sub", "L-part", "L-zero")]
+        strat = stratum_means(S, sy, src)
         L.append(f"{nice} & " + " & ".join(f3(v) for v in eh + ind + strat) + r" \\")
         out.append({"system": sy,
                     **{f"edge_holdout_{DSN[d]}": round(v, 4) for d, v in zip(DS, eh)},
                     **{f"inductive_{DSN[d]}": round(v, 4) for d, v in zip(DS, ind)},
                     **{f"inductive_{k}": (round(v, 4) if not np.isnan(v) else None)
-                       for k, v in zip(("L-sub", "L-part", "L-zero"), strat)}})
+                       for k, v in zip(STRATA, strat)}})
     def gaps(proto):
-        con = pc[(pc.protocol == proto) & (pc.contrast == f"{FINAL_SYS} - cast3")]
+        con = final_contrast(pc, proto, "cast3")
         return con, " / ".join(
             f"${con[con.ontology==DSN[x]]['diff'].iloc[0]:+.3f}$ "
             f"({int(con[con.ontology==DSN[x]].seeds_positive.iloc[0])}/"
             f"{int(con[con.ontology==DSN[x]].mcnemar_holm.iloc[0])})" for x in DS)
     ci, di = gaps("inductive")
     ce, de = gaps("edge_holdout")
-    # the caption used to assert the final system leads everywhere; check it against
-    # the table just built rather than assert it (T17.6 withdraws the blanket claim)
-    KEYS = [f"edge_holdout_{d}" for d in ("HPO", "DO", "GO")] + \
-           [f"inductive_{d}" for d in ("HPO", "DO", "GO")]
-    fin = [o for o in out if o.get("system") == FINAL_SYS][0]
-    others = [o for o in out if o.get("system") not in (FINAL_SYS, None)
-              and all(k in o for k in KEYS)]
-    beaten = [k for k in KEYS if any(o[k] is not None and o[k] >= fin[k] for o in others)]
-    lead = (r"\cast{} leads on every ontology under both protocols"
-            if not beaten else
-            r"\cast{} does not lead on " + ", ".join(
-                k.replace("_", r"\_") for k in beaten))
     L += [r"\bottomrule", r"\end{tabular}",
           r"\\[2pt]\footnotesize \cast{} $-$ \castthree{}, both under per-protocol "
           r"constants, paired per seed (seeds positive / seeds surviving Holm, of five). "
@@ -402,7 +453,7 @@ def table4():
     pp = pp[(pp.section == "level") & (pp.layer == "ALL") & (pp.protocol == "inductive")
             & (pp.system == FINAL_SYS)]
     cells = " / ".join(f"${rrf[rrf.dataset==x].value.iloc[0]:+.3f}$" for x in DS)
-    # T27.2: this row used to be built from the Phase 8 fusion study minus
+    # T27.2: this row used to be built from an earlier fusion comparison minus
     # traverse_channel_design -- a comparison against a superseded system, under
     # the superseded selection regime. It disagreed with Table S17 in value AND
     # in sign, which is the contradiction the third-round review flagged. Read it
@@ -477,6 +528,361 @@ def table5():
     dump("table5_realmention", pd.DataFrame(out))
 
 
+def table6():
+    """T124 (M2-3) -- the two queries side by side: Table VI, label tab:summary.
+
+    The row list and the source of every cell were fixed before the table was
+    written. No value is typed: each is read
+    from its source and formatted, and every phrase that states a fact about the
+    numbers -- "five of five seeds", "least on", "largest other", "first on all
+    three", "behind everywhere" -- is derived from them or refuses to be written.
+    Cells this table shares with Tables III and IV and with the supplement's
+    fusion and transfer tables come from the same functions those tables call.
+
+    Beside the .tex it writes the cell list that a separate checker re-derives
+    and the first author signs row by row.
+    """
+    T = {k: pd.read_csv(v) for k, v in TASK_FILES.items()}
+    S = {k: pd.read_csv(v) for k, v in LADDER_FILES.items()}
+    cfg_f = ROOT / "FINAL_CONFIG.json"
+    pc_f = P17 / "stats_final_system.csv"
+    ff_f = P17 / "fusion_final.csv"
+    tv_f = P17 / "temporal_vs_inductive.csv"
+    tca_f = P8 / "traverse_cells_all.csv"
+    lofo_f = ROOT / "reports" / "phase123" / "a3_leave_one_out" / "a3_leave_one_feature_out.csv"
+    loo_f = ROOT / "reports" / "phase12" / "loo_5channel.csv"
+    pc, ff, tv, tca, lofo, loo = (pd.read_csv(x) for x in (pc_f, ff_f, tv_f, tca_f, lofo_f, loo_f))
+
+    HDR = ["", r"Known-ontology navigation (\texttt{full})",
+           r"Unseen-concept placement (\texttt{inductive})", "Established in"]
+    NAV, PLA, EST = HDR[1:]
+    BOTH = f"{NAV} + {PLA}"
+    WIDE = r"\multicolumn{2}{>{\raggedright\arraybackslash}p{0.693\textwidth}}{"
+    ONT = [DSN[d] for d in DS]
+    N = len(DS)
+    C = Cells("tab:summary", TAB / "tab6_summary.tex")
+    R = []
+
+    def stop(why):
+        raise SystemExit(f"tab:summary: {why}; the table is not written")
+
+    def tri(row, col, vals, fmt, ops, **kw):
+        """Three numbers in HPO/DO/GO order; a signed one is set in math mode."""
+        out = []
+        for i, v in enumerate(vals):
+            k = {a: (b[i] if isinstance(b, list) else b) for a, b in kw.items()}
+            s = C.val(row, col, v, fmt, ops[i], **k)
+            out.append(f"${s}$" if "+" in fmt else s)
+        return "/".join(out)
+
+    def line(row, nav=None, pla=None, both=None, est=""):
+        C.text(row, EST, est, kind="pointer")
+        if both is None:
+            R.append(f"{row} & {nav} & {pla} & {est}" + r" \\")
+        else:
+            R.append(f"{row} & {WIDE}{both}}} & {est}" + r" \\")
+
+    def heading(text):
+        C.text(text, "(row)", text, kind="heading")
+        R.append(rf"\multicolumn{{{len(HDR)}}}{{@{{}}l}}{{{text}}} \\")
+
+    def one(d, what):
+        if len(d) != 1:
+            stop(f"{what} selects {len(d)} rows")
+        return d.iloc[0]
+
+    # -- what is stored, and the method that fits: wording, no source ---------
+    r = "Stored at query time"
+    line(r, C.text(r, NAV, r"the queried concept and its answering \textsc{is-a} edge"),
+         C.text(r, PLA, "neither: the concept is in no training edge and not in the index"),
+         est=r"Sec.~\ref{sec:tasks}")
+    r = "Appropriate method"
+    line(r, C.text(r, NAV, "concept normalization, then an adjacency lookup"),
+         C.text(r, PLA, r"\cast{}: calibrated fusion of four candidate sources"),
+         est=r"Table~\ref{tab:tasks}")
+
+    # -- levels: the block of Table tab:tasks, from the function that builds it -
+    r = "Parent Hits@10"
+    LOOK = "traverse_lex_cascade"
+    KEY = {sy: key for sy, _, key in TASK_BLOCK}
+    grid = {p: tasks_grid(T, p)[1] for p in ("full", "inductive")}
+
+    def lv(sy, proto):
+        return [[level_opnd(TASK_FILES[KEY[sy]], sy, proto, d, frozen=KEY[sy] == "cf")]
+                for d in DS]
+    # the row prints two systems under `full` and one under `inductive`; it would
+    # mislead if a system it leaves out were the best of its block on some ontology
+    for proto, shown in (("full", (LOOK, FINAL_SYS)), ("inductive", (FINAL_SYS,))):
+        for i in range(N):
+            top = max(grid[proto], key=lambda s: grid[proto][s][i])
+            if top not in shown:
+                stop(f"{top} is the highest of Table tab:tasks' {proto} block on {ONT[i]}")
+    nav = ("lookup " + tri(r, NAV, grid["full"][LOOK], "{:.3f}", lv(LOOK, "full"))
+           + r"; \cast{} " + tri(r, NAV, grid["full"][FINAL_SYS], "{:.3f}", lv(FINAL_SYS, "full")))
+    pla = r"\cast{} " + tri(r, PLA, grid["inductive"][FINAL_SYS], "{:.3f}",
+                            lv(FINAL_SYS, "inductive"))
+    line(r, nav, pla, est=r"Table~\ref{tab:tasks}")
+
+    # -- the margin each task turns on ---------------------------------------
+    r = "Margin that matters"
+    g = grid["full"]
+    if not all(g["cast3"][i] > g["dense"][i] for i in range(N)):
+        stop("CaST w/o traversal is not the stronger of the two graph-free rows under full")
+    C.rule(r, NAV, "the strongest retriever without graph access", N,
+           [o for i in range(N) for o in (lv("cast3", "full")[i][0], lv("dense", "full")[i][0])],
+           "count_positive(a-b)",
+           "of the two rows of Table tab:tasks' full block that read no graph at query "
+           "time, CaST w/o traversal is the higher on every ontology",
+           sources=[x for i in range(N) for x in (g["cast3"][i], g["dense"][i])])
+    nav = ("lookup over the strongest retriever without graph access: "
+           + tri(r, NAV, [g[LOOK][i] - g["cast3"][i] for i in range(N)], "{:+.3f}",
+                 [[lv(LOOK, "full")[i][0], lv("cast3", "full")[i][0]] for i in range(N)],
+                 op="a-b", sources=[[g[LOOK][i], g["cast3"][i]] for i in range(N)]))
+    con = final_contrast(pc, "inductive", "bm25_dense")
+    base = f"protocol == 'inductive' and contrast == '{FINAL_SYS} - bm25_dense'"
+    pla = (r"\cast{} over tuned BM25\,+\,dense: "
+           + tri(r, PLA, [one(con[con.ontology == o], f"{base}, {o}")["diff"] for o in ONT],
+                 "{:+.3f}", [[opnd(pc_f, base + f" and ontology == '{o}'", "diff")] for o in ONT]))
+    line(r, nav, pla, est=r"Tables~\ref{tab:tasks}, \ref{tab:main}")
+    R.append(r"\midrule")
+
+    # -- the parameters: the published vector of each protocol ---------------
+    FEAT = list(FINAL["weights"]["full"])
+    if list(FINAL["weights"]["inductive"]) != FEAT:
+        stop("the two weight vectors do not list the same features in the same order")
+    r = "Published weights (" + ", ".join(k.replace("_", "") for k in FEAT) + ")"
+
+    def vec(col, proto):
+        return "(" + ", ".join(
+            C.val(r, col, FINAL["weights"][proto][k], "{:.2f}",
+                  [opnd(cfg_f, "", f"weights.{proto}.{k}", "json")]) for k in FEAT) + ")"
+    line(r, vec(NAV, "full"), vec(PLA, "inductive"), est=r"Table~\ref{tab:weights}")
+
+    # -- what each weight is worth: leave-one-feature-out ----------------------
+    r = "Loss when one weight is set to zero"
+    LOSS = {"B": "BM25"}      # the weight called B is BM25's; the others as in the row above
+
+    def loss(col, proto):
+        g = lofo[lofo.protocol == proto]
+        sel = f"protocol == '{proto}'"
+        drop = {k: [float(one(g[(g.feature_zeroed == k) & (g.ontology == o)],
+                              f"{sel}, {k}, {o}")["drop"]) for o in ONT] for k in FEAT}
+        # a feature is named when losing it costs the most on at least one ontology;
+        # everything else is summarized by its largest single fall
+        tops = [max(FEAT, key=lambda k: drop[k][i]) for i in range(N)]
+        named = [k for k in FEAT if k in tops]
+        rest = [k for k in FEAT if k not in named]
+        if not rest:
+            stop(f"every feature is the largest loss somewhere under {proto}")
+        win = [opnd(lofo_f, sel + f" and ontology == '{o}'", "drop",
+                    "argmax:feature_zeroed", n=len(FEAT)) for o in ONT]
+        parts = []
+        for k in named:
+            name = LOSS.get(k, k.replace("_", ""))
+            C.rule(r, col, name, ",".join(sorted(named)), win, "set",
+                   "a feature is named when setting its weight to zero costs the most on "
+                   "at least one ontology", sources=tops, inputs=dict(zip(ONT, tops)))
+            parts.append(name + " " + tri(
+                r, col, drop[k], "{:.3f}",
+                [[opnd(lofo_f, sel + f" and ontology == '{o}' and feature_zeroed == '{k}'",
+                       "drop")] for o in ONT]))
+        top = max((drop[k][i], k, ONT[i]) for k in rest for i in range(N))
+        return ", ".join(parts) + "; largest other " + C.val(
+            r, col, top[0], "{:.3f}",
+            [opnd(lofo_f, sel + f" and feature_zeroed not in {named!r}", "drop", "max",
+                  n=len(rest) * N)],
+            rule="the largest fall among the features this cell does not name, over the "
+                 "three ontologies",
+            inputs={"feature": top[1], "ontology": top[2], "compared": rest})
+    line(r, loss(NAV, "full"), loss(PLA, "inductive"), est=r"Table~\ref{tab:sm-lofo}")
+    R.append(r"\midrule")
+
+    heading(r"\emph{Trade-offs within placement}")
+
+    # -- the traversal channel: Table tab:main's footnote, same rows ----------
+    r = "Traversal channel"
+    base = f"protocol == 'inductive' and contrast == '{FINAL_SYS} - cast3'"
+    con = final_contrast(pc, "inductive", "cast3")
+    rows = [one(con[con.ontology == o], f"{base}, {o}") for o in ONT]
+    seeds = {int(x.n_seeds) for x in rows}
+    if len(con) != N or len(seeds) != 1 or any(
+            int(x.seeds_positive) != int(x.n_seeds) or int(x.mcnemar_holm) != int(x.n_seeds)
+            for x in rows):
+        stop("the traversal contrast is not positive and Holm-significant in every seed "
+             "on every ontology")
+    n = seeds.pop()
+    every = C.rule(
+        r, BOTH, f"{WORD[n]} of {WORD[n]} seeds each", N,
+        [opnd(pc_f, base + f" and seeds_positive == {n} and mcnemar_holm == {n} "
+              f"and n_seeds == {n}", "", "count"), opnd(pc_f, base, "", "count")],
+        "all", "on every ontology the difference is positive in every seed and every seed "
+        "survives Holm under McNemar's exact test",
+        sources=[N, len(con)],
+        inputs={o: {"seeds_positive": int(x.seeds_positive),
+                    "mcnemar_holm": int(x.mcnemar_holm), "n_seeds": int(x.n_seeds)}
+                for o, x in zip(ONT, rows)})
+    diffs = [float(x["diff"]) for x in rows]
+    low = ONT[int(np.argmin(diffs))]
+    least = C.rule(r, BOTH, f"least on {low}", low,
+                   [opnd(pc_f, base, "diff", "argmin:ontology", n=N)], "a",
+                   "the ontology on which the difference is smallest",
+                   sources=[low], inputs=dict(zip(ONT, diffs)))
+    line(r, both="adds " + tri(r, BOTH, diffs, "{:+.3f}",
+                               [[opnd(pc_f, base + f" and ontology == '{o}'", "diff")]
+                                for o in ONT])
+         + r" over \castthree{}, " + every + "; " + least, est=r"Table~\ref{tab:main}")
+
+    # -- by lexical stratum: Table tab:main's stratum columns, same function --
+    r = "Lexical stratum"
+    FILE_OF = {sy: src for sy, _, src in LADDER}
+
+    def strat(sy):
+        src = FILE_OF[sy]
+        return stratum_means(S, sy, src), [
+            [level_opnd(LADDER_FILES[src], sy, "inductive", layer=L_, frozen=src == "cf",
+                        agg="mean", n=N)] for L_ in STRATA]
+    (b, b_ops), (c, c_ops) = strat("bm25_dense"), strat(FINAL_SYS)
+    gain = [float(c[i] - b[i]) for i in range(len(STRATA))]
+    if STRATA[int(np.argmax(gain))] != "L-zero":
+        stop("the gain over BM25 + dense is not largest on L-zero")
+    claim = C.rule(
+        r, BOTH, "the gain is largest where the query shares no content token with a gold "
+        "parent's label",
+        "L-zero", [o for i in range(len(STRATA)) for o in (c_ops[i][0], b_ops[i][0])],
+        "argmax(a-b):" + ",".join(STRATA),
+        "of the three strata, CaST minus BM25 + dense is largest on L-zero",
+        sources=[float(x) for i in range(len(STRATA)) for x in (c[i], b[i])],
+        inputs=dict(zip(STRATA, gain)))
+    line(r, both="/".join(STRATA) + r", mean over ontologies: BM25\,+\,dense "
+         + tri(r, BOTH, b, "{:.3f}", b_ops) + r", \cast{} " + tri(r, BOTH, c, "{:.3f}", c_ops)
+         + "; " + claim, est=r"Table~\ref{tab:main}")
+
+    # -- concepts added in later releases: ranks and margins inside the temporal
+    #    column only; the delta column mixes two embeddings and is never read ---
+    r = "Genuinely new concepts"
+    fin = tv[tv.system == "cast_final"]
+    if len(fin) != N or not (fin.rank_temporal == 1).all():
+        stop("the final system is not first in the temporal column on every ontology")
+    first = C.rule(
+        r, BOTH, f"stays first on all {WORD[N]} ontologies", N,
+        [opnd(tv_f, "system == 'cast_final' and rank_temporal == 1", "", "count"),
+         opnd(tv_f, "system == 'cast_final'", "", "count")], "all",
+        "the final system has rank 1 within the temporal column on every ontology",
+        sources=[N, len(fin)],
+        inputs={o: int(one(fin[fin.ontology == o], o).rank_temporal) for o in ONT})
+
+    def temporal(sy):
+        return [float(one(tv[(tv.system == sy) & (tv.ontology == o)], f"{sy}, {o}").temporal)
+                for o in ONT]
+    a, b3 = temporal("cast_final"), temporal("cast3")
+    line(r, both=r"on concepts added in later releases \cast{} " + first
+         + r"; margin over \castthree{} "
+         + tri(r, BOTH, [x - y for x, y in zip(a, b3)], "{:+.3f}",
+               [[opnd(tv_f, f"ontology == '{o}' and system == 'cast_final'", "temporal"),
+                 opnd(tv_f, f"ontology == '{o}' and system == 'cast3'", "temporal")]
+                for o in ONT], op="a-b", sources=[[x, y] for x, y in zip(a, b3)]),
+         est=r"Table~\ref{tab:sm-temporal}")
+    R.append(r"\midrule")
+
+    heading(r"\emph{Common to both}")
+
+    # -- constants no protocol changes ----------------------------------------
+    r = "Fixed constants"
+    PAT = r"top (\d+)"
+    pool = C.val(r, BOTH, re.search(PAT, FINAL["pool"]).group(1), "{:d}",
+                 [opnd(cfg_f, "", "pool", "json_regex:" + PAT)])
+    ks = {int(x) for x in tca.stage1_k}
+    if len(ks) != 1:
+        stop("traverse_cells_all.csv records more than one stage-1 depth")
+    k = C.val(r, BOTH, ks.pop(), "{:d}", [opnd(tca_f, "", "stage1_k", "unique")])
+    dim = C.val(r, BOTH, FINAL["dim"], "{:d}", [opnd(cfg_f, "", "dim", "json")])
+    line(r, both=pool + " candidates per source; traversal reads the dense top $K{=}" + k
+         + "$; $d{=}" + dim + r"$; BM25's $(k_1, b)$ selected on validation",
+         # the pool and K are set in Sec. V, BM25's (k1, b) in Sec. IV, d in the caption of
+         # tab:main (printed as Table IV)
+         est=r"Secs.~\ref{sec:protocol}, \ref{sec:method}; Table~\ref{tab:main}")
+
+    # -- transfer: the seed means Table tab:sm-loo5 prints, same function -----
+    r = "Weights not re-tuned"
+    g5 = loo5_means(loo)
+    g5 = g5[g5.system == FINAL_SYS]
+    worst = g5.loc[g5.loo_minus_percell.idxmin()]
+    cost = -float(worst.loo_minus_percell)
+    if cost <= 0:
+        stop("leave-one-ontology-out costs nothing anywhere")
+    line(r, both="chosen on two ontologies and applied to the third, they cost at most "
+         + C.val(r, BOTH, cost, "{:.3f}",
+                 [opnd(loo_f, f"system == '{FINAL_SYS}'", "loo_minus_percell", "min",
+                       group=["dataset", "protocol"],
+                       n=int((loo.system == FINAL_SYS).sum()))],
+                 op="-a", sources=[-cost],
+                 rule="the largest seed-mean loss of leave-one-ontology-out against per-cell "
+                      "selection over the (protocol, ontology) cells of the five-feature "
+                      "system, printed to the three decimals the paper already prints",
+                 inputs={"protocol": str(worst.protocol), "dataset": str(worst.dataset),
+                         "cells": int(len(g5))}),
+         est=r"Table~\ref{tab:sm-loo5}")
+
+    # -- the fusion rule: the counts of Table tab:sm-fusion's caption, same code
+    r = "Another fusion rule"
+    RANKED = ["cast_final - rank", "cast_final - rrf_equal"]
+    alt = ff[ff.contrast.isin(RANKED)]
+    if len(alt) != len(RANKED) * ff.protocol.nunique() * N or not (alt["diff"] > 0).all():
+        stop("RRF or rank fusion is not behind in every protocol and ontology")
+    among = f"contrast in {RANKED!r}"
+    behind = C.rule(
+        r, BOTH, "RRF and rank fusion are behind everywhere", len(alt),
+        [opnd(ff_f, among + " and diff > 0", "", "count"), opnd(ff_f, among, "", "count")],
+        "all", "CaST minus rank fusion and CaST minus RRF are positive in every protocol "
+        "and on every ontology", sources=[int((alt["diff"] > 0).sum()), len(alt)])
+    # The counts this row gives belong to the two score-normalizing rules (min--max
+    # and the logistic combiner), the alternatives that are not rank-based, so they
+    # are counted on those rules' contrasts only. Table tab:sm-fusion's caption
+    # counts over all four alternatives and keeps doing so (t93.sm_fusion_baselines).
+    NORM = sorted(set(ff.contrast) - set(RANKED))
+    norm = ff[ff.contrast.isin(NORM)]
+    if len(NORM) != 2 or len(norm) != len(NORM) * ff.protocol.nunique() * N:
+        stop(f"the score-normalizing rules are {NORM!r} with {len(norm)} contrasts, not two "
+             f"rules over every protocol and ontology")
+    if (ff["diff"] < 0).sum() != (norm["diff"] < 0).sum():
+        stop("CaST is nominally behind a rank-based rule somewhere; 'nominally ahead' would "
+             "not belong to min--max and the logistic combiner alone")
+    within = f"contrast in {NORM!r}"
+    cnt = fusion_counts(norm)
+    line(r, both=behind + "; min--max and a logistic combiner are indistinguishable from "
+         "the published constants in "
+         + C.val(r, BOTH, cnt["tie"], "{:d}",
+                 [opnd(ff_f, within + " and mcnemar_holm == 0", "", "count")],
+                 rule="contrasts of these two rules in which no seed survives Holm under "
+                      "McNemar's exact test")
+         + " of their "
+         + C.val(r, BOTH, cnt["n"], "{:d}", [opnd(ff_f, within, "", "count")],
+                 rule="contrasts of these two rules in the fusion study")
+         + " contrasts and nominally ahead in "
+         + C.val(r, BOTH, cnt["behind"], "{:d}",
+                 [opnd(ff_f, within + " and diff < 0", "", "count")],
+                 rule="contrasts of these two rules in which CaST minus the alternative is "
+                      "negative"),
+         est=r"Table~\ref{tab:sm-fusion}")
+
+    L = [r"% GENERATED by exp_basic/t91_main_floats.py -- do not hand-edit.",
+         r"\begin{table*}[t]", r"\centering",
+         r"\caption{\revisedcap[M2-3]{\textbf{The two queries side by side: case, method, "
+         r"parameters and trade-offs.} Parent Hits@10, five seeds; triples are "
+         + "/".join(ONT) + r". The columns are different tasks (Table~\ref{tab:tasks}): "
+         r"values compare down a column, not across. The last column says where a row is "
+         r"established (S: supplement).}}",
+         r"\label{tab:summary}",
+         r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.165\textwidth}"
+         r">{\raggedright\arraybackslash}p{0.335\textwidth}"
+         r">{\raggedright\arraybackslash}p{0.335\textwidth}"
+         r">{\raggedright\arraybackslash}p{0.095\textwidth}@{}}",
+         r"\toprule", " & ".join(HDR) + r" \\", r"\midrule"]
+    L += R + [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]
+    w(TAB / "tab6_summary.tex", L)
+    dump("table6_summary_cells", C.frame())
+
+
 def figure_inputs():
     """CSV inputs for Fig. 2; Fig. 1 is a diagram with no data."""
     a = pd.read_csv(ROOT / "reports" / "phase2_6" / "alpha_sensitivity.csv")
@@ -491,4 +897,4 @@ def figure_inputs():
 
 if __name__ == "__main__":
     TAB.mkdir(parents=True, exist_ok=True)
-    table1(); table2(); table3(); table4(); table5(); figure_inputs()
+    table1(); table2(); table3(); table4(); table5(); table6(); figure_inputs()

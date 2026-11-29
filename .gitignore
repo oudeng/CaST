@@ -8,3 +8,5 @@ data_R1/
 *.npy
 *.bin
 *.pt
+# written by exp_basic/regen_main_floats.py
+regen_out/

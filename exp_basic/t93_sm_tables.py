@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Phase 9 -- the supplementary tables that carry the Phase 8 evidence.
+"""The supplementary tables, built from the result CSVs under reports/.
 
 The main text keeps five tables; everything else the rewrite needs a home for
 lands here. As with the main floats, every number is read from
@@ -16,6 +16,12 @@ reports/phase8/*.csv and none is typed.
   smC8  real-mention coverage funnel
   smC9  geometry as equivalence and non-inferiority
   smC10 statistical hardening: three tests, two bootstraps
+
+Two of the tables are signed off cell by cell, each with
+a cell list written to rewrite_package/data/sm_tables/ beside the .tex:
+
+  sm_lofo            leave-one-feature-out at the published weights
+  sm_geometry_final  the final system with either structural embedding
 """
 from __future__ import annotations
 
@@ -26,8 +32,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-# T76.6 -- these were server absolute paths. Decision 19 publishes the repository,
-# and README section 11 forbids shipping a server path, username or credential.
+# T76.6 -- these were server absolute paths. The repository is published,
+# so it must not ship a server path, username or credential.
 # Paths are inputs, so the acceptance test is that every generated artefact is
 # byte-identical to the run before this edit.
 ROOT = Path(__file__).resolve().parents[2]
@@ -60,6 +66,127 @@ def tail():
 
 def f(v, n=4):
     return "--" if v is None or (isinstance(v, float) and np.isnan(v)) else f"{v:.{n}f}"
+
+
+# --------------------------------------------------------------------------- #
+# Cell lists for the tables that are signed off.
+#
+# A generator that takes part writes, beside its .tex, one row per printed value:
+# where the value sits (row key, column key, position among the values of that
+# cell), the string printed, and a recipe that re-derives it from the sources.
+# The generator computes each number the way it always has; the recipe is a
+# second, declarative statement of the same thing, and a separate checker
+# evaluates it independently. A selector that names the wrong row therefore
+# shows up as a disagreement instead of being trusted.
+#
+# Row and column keys are the strings the table itself prints in its key cells
+# and its header, so a coordinate can be resolved in the .tex without a mapping.
+SRC = ROOT / "rewrite_package" / "data" / "sm_tables"
+WORD = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+SEP = " ;; "                       # joins the operands' fields in the readable columns
+
+
+def dump(name, df):
+    SRC.mkdir(parents=True, exist_ok=True)
+    df.to_csv(SRC / f"{name}.csv", index=False)
+
+
+def rel(path):
+    return Path(path).resolve().relative_to(ROOT).as_posix()
+
+
+def opnd(file, where="", col="", agg="one", group=None, n=None):
+    """One operand of a recipe: a source, a row selector, and what to take from it.
+
+    `where` is a pandas query string over the columns of a CSV (empty: every row);
+    for a JSON source `col` is a dotted path and `agg` is `json`, or
+    `json_regex:<pattern>` to take the first group of a match in a string value.
+    `agg` over the selected rows: one (exactly one row), unique (one value shared
+    by every row), mean, max, min, count, argmin:<label column>, argmax:<label
+    column>. `group` takes the mean within each group first. `n` states how many
+    rows the selector must return.
+    """
+    o = {"file": rel(file), "where": where, "col": col, "agg": agg}
+    if group:
+        o["group"] = list(group)
+    if n is not None:
+        o["n"] = int(n)
+    return o
+
+
+class Cells:
+    """The cell list of one table: what is printed where, and from what."""
+
+    COLS = ["table", "tex_file", "row_key", "col_key", "pos", "kind", "printed",
+            "decimals", "fmt", "op", "source_file", "selector", "source_column",
+            "source_value", "value", "rule", "rule_inputs", "operands"]
+
+    def __init__(self, label, tex):
+        self.label, self.tex, self.rows, self._n = label, rel(tex), [], {}
+
+    def _row(self, row, col, kind, printed, pos="", fmt="", op="", operands=(),
+             sources=(), value="", rule="", inputs=None):
+        dec = fmt.split(".")[1].rstrip("f}") if "." in fmt else ("0" if fmt else "")
+        self.rows.append({
+            "table": self.label, "tex_file": self.tex, "row_key": row, "col_key": col,
+            "pos": pos, "kind": kind, "printed": printed, "decimals": dec, "fmt": fmt,
+            "op": op,
+            "source_file": SEP.join(o["file"] for o in operands),
+            "selector": SEP.join(o["where"] for o in operands),
+            "source_column": SEP.join(o["col"] for o in operands),
+            "source_value": SEP.join(repr(s) for s in sources),
+            "value": value if isinstance(value, str) else repr(value),
+            "rule": rule,
+            "rule_inputs": "" if inputs is None else json.dumps(inputs, sort_keys=True),
+            "operands": json.dumps(list(operands), sort_keys=True) if operands else ""})
+
+    def val(self, row, col, v, fmt, operands, op="a", sources=None, rule="", inputs=None):
+        """Record one printed number; return the string that is printed for it.
+
+        `v` is the value after `op` has been applied; `sources` are the operands'
+        own values, in order, when they are not simply `[v]`.
+        """
+        v = int(v) if fmt.endswith("d}") else float(v)
+        pos = self._n[(row, col)] = self._n.get((row, col), -1) + 1
+        s = fmt.format(v)
+        self._row(row, col, "value", s, pos, fmt, op, operands,
+                  [v] if sources is None else list(sources), v, rule, inputs)
+        return s
+
+    def rule(self, row, col, printed, value, operands, op, rule, sources=(), inputs=None):
+        """Record a phrase the table prints only because a stated rule holds."""
+        self._row(row, col, "rule", printed, "", "", op, operands, sources,
+                  value if isinstance(value, str) else int(value), rule, inputs)
+        return printed
+
+    def text(self, row, col, printed, kind="text"):
+        """Record a cell that carries no value: wording, a pointer, a group heading."""
+        self._row(row, col, kind, printed)
+        return printed
+
+    def frame(self):
+        return pd.DataFrame(self.rows, columns=self.COLS)
+
+
+def fusion_counts(d):
+    """The counts the fusion caption states and Table VI of the main text repeats.
+
+    One reading for both: a contrast is a tie when no seed survives Holm under
+    McNemar's exact test, and CaST is nominally behind when the difference
+    (CaST minus the alternative) is negative.
+    """
+    behind = d[d["diff"] < 0]
+    return {"n": int(len(d)), "tie": int((d.mcnemar_holm == 0).sum()),
+            "behind": int(len(behind)),
+            "behind_sig": int((behind.mcnemar_holm > 0).sum())}
+
+
+def loo5_means(d):
+    """Seed-mean cost of freezing and of leave-one-ontology-out, one row per
+    (system, ontology, protocol) -- the statistic Table tab:sm-loo5 prints and the
+    main text's transfer bound is read from."""
+    return d.groupby(["system", "dataset", "protocol"])[
+        ["frozen_minus_percell", "loo_minus_percell"]].mean().reset_index()
 
 
 # --------------------------------------------------------------------------- #
@@ -179,9 +306,29 @@ def sm_regime():
 def sm_loo5():
     """T12.2: the five-channel system's transfer cost, beside the four-channel one."""
     d = pd.read_csv(ROOT / "reports" / "phase12" / "loo_5channel.csv")
-    g = d.groupby(["system", "dataset", "protocol"])[
-        ["frozen_minus_percell", "loo_minus_percell"]].mean().reset_index()
-    # T54: these two were written into the caption by hand at Phase 12 and so
+    g = loo5_means(d)
+    # T124 (MS-2, finding F-2): under `inductive` the five-feature rows' frozen
+    # column was computed with a vector that is not the published one. The caption
+    # says so with both vectors read from their sources, and refuses to be written
+    # if the statement stops being true or stops being the whole truth.
+    cfg = json.loads((ROOT / "FINAL_CONFIG.json").read_text())
+    used = {}
+    for proto in PROTO:
+        fr = d[(d.system == "cast5") & (d.protocol == proto)][
+            [f"frozen_{k}" for k in "EBHTV"]].drop_duplicates()
+        if len(fr) != 1:
+            raise SystemExit(f"loo_5channel.csv: cast5/{proto} has {len(fr)} frozen vectors")
+        used[proto] = [float(x) for x in fr.iloc[0]]
+    pub = {p: [float(cfg["weights"][p][k]) for k in ("E", "B", "H", "T_max", "T_vote")]
+           for p in PROTO}
+    off = [p for p in PROTO if used[p] != pub[p]]
+    if off != ["inductive"]:
+        raise SystemExit("tab:sm-loo5: the frozen vector differs from the published one "
+                         f"under {off or 'no protocol'}; the caption says `inductive` only")
+
+    def vec(v):
+        return "(" + ", ".join(f"{x:.1f}" for x in v) + ")"
+    # T54: these two were once written into the caption by hand and so
     # did not move when the BM25 constants were adopted (four channels: 0.027 ->
     # 0.031). Derived here for the same reason every other number is.
     worst = {sy: abs(d[d.system == sy].loo_minus_percell.min())
@@ -195,7 +342,12 @@ def sm_loo5():
              r"well as the four-channel one, so the published transfer claim needs no "
              r"qualification by channel count. Single cells are noisier than their mean: the "
              rf"worst individual (ontology, protocol, seed) cell costs ${worst['cast4_max']:.3f}$ "
-             rf"for four channels and ${worst['cast5']:.3f}$ for five.",
+             rf"for four channels and ${worst['cast5']:.3f}$ for five."
+             r" \revisedcap[MS-2]{For the five-feature rows under \texttt{inductive} the "
+             r"\emph{frozen} column was computed with the vector $"
+             + vec(used["inductive"]) + r"$, not with the published $"
+             + vec(pub["inductive"]) + r"$; the \emph{LOO} column does not depend on "
+             r"that vector.}",
              "tab:sm-loo5", "lllrr")
     L += [r"System & Protocol & Ontology & frozen $-$ per-cell & LOO $-$ per-cell \\",
           r"\midrule"]
@@ -229,7 +381,7 @@ def sm_fusion_baselines():
     prints what it measured instead of asserting a reproduction. Outside the
     tolerance it still refuses to write the table.
     """
-    RANK_MAX, GAP_MAX = 5, 0.0015          # see reports/phase43/bm25_adoption_guard.md
+    RANK_MAX, GAP_MAX = 5, 0.0015          # tolerance on grid rank and validation gap
     d = pd.read_csv(P17 / "fusion_final.csv")
     rank = json.loads((P44 / "fusion_weight_rank.json").read_text())
     rk, n_grid = rank["protocols"], rank["n_grid"]
@@ -243,10 +395,8 @@ def sm_fusion_baselines():
     ORD = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth"}
     NAME = {"minmax": r"min--max", "rank": r"rank", "rrf_equal": r"RRF, $k{=}60$, equal weights",
             "learned_logistic": r"learned logistic fusion"}
-    n_tie = int((d.mcnemar_holm == 0).sum())
-    behind = d[d["diff"] < 0]
-    n_behind = int(len(behind))
-    n_behind_sig = int((behind.mcnemar_holm > 0).sum())
+    cnt = fusion_counts(d)
+    n_tie, n_behind, n_behind_sig = cnt["tie"], cnt["behind"], cnt["behind_sig"]
     sig = (r"none of which survives correction" if n_behind_sig == 0 else
            rf"${n_behind_sig}$ of which survives correction")
     L = head(r"\textbf{Fusion rules, on the final system's five features.} Every weighted arm "
@@ -261,7 +411,7 @@ def sm_fusion_baselines():
              rf"giving up ${worst['val_level_gap']:.5f}$ validation Parent Hits@10 against the "
              rf"search's own choice. "
              rf"No rule dominates: \cast{{}} is statistically indistinguishable from the "
-             rf"alternative in ${n_tie}$ of ${len(d)}$ contrasts and nominally behind in "
+             rf"alternative in ${n_tie}$ of ${cnt['n']}$ contrasts and nominally behind in "
              rf"${n_behind}$, {sig}.", "tab:sm-fusion", "llrrrr")
     L += [r"Protocol & Alternative & Ontology & \cast{} & alt. & $\Delta$ [95\% CI] (Holm) \\",
           r"\midrule"]
@@ -334,7 +484,14 @@ def sm_temporal():
              r"not the graph, so the traversal row carries no seed variance here. "
              r"\cast{} is first on every ontology under both settings and every paired "
              r"difference keeps its sign, but the baselines reorder: traversal overtakes "
-             r"\castthree{} on two of the three.",
+             r"\castthree{} on two of the three."
+             # T124 (MS-1): the body does not change; the caption discloses
+             # that the two level columns were run with different structural embeddings.
+             r" \revisedcap[MS-1]{The temporal column was run with the Euclidean structural "
+             r"embedding and the hold-out column with its Lorentz twin, so for the three rows "
+             r"that use the structural signal $\Delta$ mixes the two; "
+             r"Sec.~\ref{sm:temporal} gives the differences with one embedding on both "
+             r"sides.}",
              "tab:sm-temporal", "llrrr")
     L += [r"Ontology & System & temporal & random hold-out & $\Delta$ \\", r"\midrule"]
     for ds in ("HPO", "DO", "GO"):
@@ -389,7 +546,7 @@ def sm_taxoexpan():
 def sm_candidate():
     d = pd.read_csv(P8 / "candidate_ablation_main.csv")
     g = d.groupby(["protocol", "dataset", "pool"]).mean(numeric_only=True).reset_index()
-    # T89 (decision 26) -- the Hits@10 column was dropped. This table asks what the
+    # T89 -- the Hits@10 column was dropped. This table asks what the
     # candidate pool can reach, and pool recall answers that independently of any
     # reranking weight. The Hits@10 column was scored at the superseded CaST-4's
     # frozen weights, so it printed that system's magnitudes under a heading that
@@ -504,13 +661,24 @@ def sm_realmention():
 
 def sm_geometry():
     d = pd.read_csv(P8 / "geometry_tost.csv")
+    # T124 (MS-1): what the rows are, read from the file that supplies them.
+    soft = d[d.arm == "hyem_soft"]
+    onts = [DSN[x] for x in DS if x in set(soft.dataset)]
+    seeds = sorted({int(x) for x in soft.n_seeds})
+    if len(seeds) != 1 or "hyem_no_gate" not in set(d.arm):
+        raise SystemExit("tab:sm-geometry: the caption's account of the rows no longer holds")
     L = head(r"\textbf{Geometry stated as equivalence and non-inferiority.} The difference is "
              r"Lorentz minus its equal-capacity Euclidean twin, so negative favors "
              r"Euclidean. \textbf{The margins are post hoc}: nothing about $\delta$ was fixed "
              r"before the data were seen, and both values are given so a reader can apply "
              r"their own. Equivalence holds when the whole $95\%$ interval lies inside "
              r"$(-\delta, +\delta)$, which is conservative relative to a formal test at "
-             r"$\alpha=0.05$.", "tab:sm-geometry", "llllccc")
+             r"$\alpha=0.05$."
+             r" \revisedcap[MS-1]{The rows are the superseded two-signal system on "
+             + " and ".join(onts) + f", {WORD[seeds[0]]} seeds; "
+             r"the structural branch alone is not printed, and "
+             r"Sec.~\ref{sm:geometry-final} examines the final system.}",
+             "tab:sm-geometry", "llllccc")
     L += [r"$d$ & Ont. & Protocol & difference [95\% CI] & equiv.\ $\delta{=}0.02$ & "
           r"equiv.\ $\delta{=}0.05$ & Euclid.\ better \\", r"\midrule"]
     for _, r in d[d.arm == "hyem_soft"].iterrows():
@@ -547,6 +715,140 @@ def sm_stats():
     w("sm_tab_stats.tex", L + tail())
 
 
+def sm_lofo():
+    """T124 (M2-1) -- leave-one-feature-out at the published weights.
+
+    Reads the leave-one-feature-out analysis: one weight set to zero, the other four, the
+    pool and the standardization untouched, nothing re-selected. The weight
+    column is checked against FINAL_CONFIG.json, and a row whose published weight
+    is zero must show a fall of exactly zero in every seed, because that is what
+    the caption says of it.
+    """
+    src = ROOT / "reports" / "phase123" / "a3_leave_one_out" / "a3_leave_one_feature_out.csv"
+    d = pd.read_csv(src)
+    cfg = json.loads((ROOT / "FINAL_CONFIG.json").read_text())
+    FN = {"E": r"$\mathrm{E}$", "B": r"$\mathrm{B}$", "H": r"$\mathrm{H}$",
+          "T_max": r"$\mathrm{T_{max}}$", "T_vote": r"$\mathrm{T_{vote}}$"}
+    HDR = ["Protocol", "Feature set to zero", "weight"] + [DSN[x] for x in DS]
+    L = head(r"\revisedcap[M2-1]{\textbf{Leave-one-feature-out at the published weights.} "
+             r"Fall in Parent Hits@10 when one feature's weight is set to zero; the other "
+             r"four weights, the candidate pool and the per-query standardization are "
+             r"unchanged and nothing is re-selected. Five seeds pooled; in parentheses, the "
+             r"number of seeds of five in which the fall is positive. Where the published "
+             r"weight is zero the feature cannot move the result and the fall is exactly "
+             r"zero. This is not an ablation with re-selected weights, and its rows are not "
+             r"comparable with those of Table~\ref{tab:main} of the main text.}",
+             "tab:sm-lofo", "llrlll")
+    L += [" & ".join(HDR) + r" \\", r"\midrule"]
+    C = Cells("tab:sm-lofo", TAB / "sm_tab_lofo.tex")
+    for proto in PROTO:
+        for i, k in enumerate(FN):
+            g = d[(d.protocol == proto) & (d.feature_zeroed == k)]
+            wt = sorted({float(x) for x in g.published_weight})
+            if len(g) != len(DS) or wt != [float(cfg["weights"][proto][k])]:
+                raise SystemExit(f"tab:sm-lofo: {proto}/{k} does not carry the published weight")
+            rk = f"{PN[proto]} | {FN[k]}"
+            sel = f"protocol == '{proto}' and feature_zeroed == '{k}'"
+            cells = [C.val(rk, HDR[2], wt[0], "{:.2f}",
+                           [opnd(src, sel, "published_weight", "unique", n=len(DS))])]
+            for ds in DS:
+                r = g[g.ontology == DSN[ds]]
+                if len(r) != 1:
+                    raise SystemExit(f"tab:sm-lofo: {proto}/{k}/{DSN[ds]} has {len(r)} rows")
+                r = r.iloc[0]
+                one = sel + f" and ontology == '{DSN[ds]}'"
+                s = C.val(rk, DSN[ds], r["drop"], "{:.4f}", [opnd(src, one, "drop")])
+                if s.startswith("-"):
+                    s = "$-$" + s[1:]
+                if wt[0] == 0:
+                    # nothing in parentheses: the feature cannot move the result
+                    if float(r["drop"]) != 0 or int(r.seeds_drop_positive) or \
+                            int(r.seeds_drop_negative):
+                        raise SystemExit(f"tab:sm-lofo: {proto}/{k}/{DSN[ds]} has weight "
+                                         "zero and a non-zero fall")
+                else:
+                    s += " (" + C.val(rk, DSN[ds], r.seeds_drop_positive, "{:d}",
+                                      [opnd(src, one, "seeds_drop_positive")]) + ")"
+                cells.append(s)
+            L.append(f"{PN[proto] if i == 0 else ''} & {FN[k]} & " + " & ".join(cells) + r" \\")
+        if proto != PROTO[-1]:
+            L.append(r"\midrule")
+    w("sm_tab_lofo.tex", L + tail())
+    dump("sm_tab_lofo_cells", C.frame())
+
+
+def sm_geometry_final():
+    """T124 (MS-1) -- the final system with either structural embedding.
+
+    Reads the re-scoring of the final system under both embeddings. THE SIGN: the file stores Euclidean minus
+    Lorentz; the table prints Lorentz minus Euclidean, the direction of
+    Table tab:sm-geometry. So the difference is negated and the interval ends
+    change places as well as sign -- the printed lower end is minus the file's
+    upper end. The seed counts swap for the same reason: the seeds in which
+    Lorentz is higher are the file's `seeds_diff_negative`. Each row is checked
+    against the two levels before it is written.
+    """
+    src = ROOT / "reports" / "phase123" / "a2_geometry" / "a2_geometry_levels_ci.csv"
+    d = pd.read_csv(src)
+    NAME = {"cast5": r"\textbf{\cast{}}", "cast3": r"\castthree{}",
+            "structure": "structure only"}
+    HDR = ["System", "Protocol", "Ont.", "Lorentz", "Euclidean",
+           r"difference [95\% CI]", "seeds L/E"]
+    protos = [p for p in PROTO if p in set(d.protocol)]
+    if "edge_holdout" in protos or set(d.system) != set(NAME):
+        raise SystemExit("tab:sm-geometry-final: the caption's account of the rows no "
+                         "longer holds")
+    L = head(r"\revisedcap[MS-1]{\textbf{The final system with either structural "
+             r"embedding.} Parent Hits@10, five seeds pooled. \emph{Lorentz} is the value "
+             r"reported throughout the paper. \emph{Euclidean} exchanges the structural "
+             r"embedding and its adapter for their equal-capacity twins and changes nothing "
+             r"else: same split, queries, text index and BM25 constants, same published "
+             r"weights, no re-selection. The difference is Lorentz minus Euclidean, as in "
+             r"Table~\ref{tab:sm-geometry}, so negative favors Euclidean; the interval is a "
+             r"$95\%$ paired bootstrap over queries. The last column counts the seeds in "
+             r"which Lorentz and Euclidean, respectively, is the higher. "
+             r"\texttt{edge\_holdout} has no Euclidean twin and is absent.}",
+             "tab:sm-geometry-final", "lllrrlc")
+    L += [" & ".join(HDR) + r" \\", r"\midrule"]
+    C = Cells("tab:sm-geometry-final", TAB / "sm_tab_geometry_final.tex")
+    for sy, nice in NAME.items():
+        first = True
+        for proto in protos:
+            for ds in DS:
+                r = d[(d.system == sy) & (d.protocol == proto) & (d.ontology == DSN[ds])]
+                if len(r) != 1:
+                    raise SystemExit(f"tab:sm-geometry-final: {sy}/{proto}/{DSN[ds]} has "
+                                     f"{len(r)} rows")
+                r = r.iloc[0]
+                e_l, e_lo, e_hi = (float(r.euclidean_minus_lorentz), float(r.diff_lo),
+                                   float(r.diff_hi))
+                if abs((r.euclidean - r.lorentz) - e_l) > 1e-12 or not e_lo <= e_l <= e_hi:
+                    raise SystemExit(f"tab:sm-geometry-final: {sy}/{proto}/{DSN[ds]}: the "
+                                     "stored difference is not Euclidean minus Lorentz, or "
+                                     "lies outside its own interval")
+                rk = f"{nice} | {PN[proto]} | {DSN[ds]}"
+                sel = f"system == '{sy}' and protocol == '{proto}' and ontology == '{DSN[ds]}'"
+
+                def neg(col, x):
+                    return C.val(rk, HDR[5], -x, "{:+.4f}", [opnd(src, sel, col)],
+                                 op="-a", sources=[x])
+                lor = C.val(rk, HDR[3], r.lorentz, "{:.4f}", [opnd(src, sel, "lorentz")])
+                euc = C.val(rk, HDR[4], r.euclidean, "{:.4f}", [opnd(src, sel, "euclidean")])
+                dif = neg("euclidean_minus_lorentz", e_l)
+                lo, hi = neg("diff_hi", e_hi), neg("diff_lo", e_lo)
+                s_l = C.val(rk, HDR[6], r.seeds_diff_negative, "{:d}",
+                            [opnd(src, sel, "seeds_diff_negative")])
+                s_e = C.val(rk, HDR[6], r.seeds_diff_positive, "{:d}",
+                            [opnd(src, sel, "seeds_diff_positive")])
+                L.append(f"{nice if first else ''} & {PN[proto]} & {DSN[ds]} & {lor} & {euc} & "
+                         f"${dif}$ $[{lo}, {hi}]$ & {s_l}/{s_e}" + r" \\")
+                first = False
+        if sy != list(NAME)[-1]:
+            L.append(r"\midrule")
+    w("sm_tab_geometry_final.tex", L + tail())
+    dump("sm_tab_geometry_final_cells", C.frame())
+
+
 if __name__ == "__main__":
     TAB.mkdir(parents=True, exist_ok=True)
     sm_valfix(); sm_traversal(); sm_channel(); sm_regime(); sm_loo5()
@@ -556,3 +858,4 @@ if __name__ == "__main__":
     sm_taxoexpan()
     sm_candidate(); sm_strata(); sm_metrics(); sm_realmention()
     sm_geometry(); sm_stats()
+    sm_lofo(); sm_geometry_final()

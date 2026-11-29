@@ -5,15 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hyem-repro"
 version = "0.3.0"
-description = "Reproducibility package for HyEm (Query-Adaptive Hyperbolic Retrieval for Biomedical Ontologies via Euclidean Vector Indexing)"
+description = "Code and result files for CaST: Calibrated Structure–Text Retrieval for Biomedical Ontologies"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [{name = "Ou Deng"}]
 
-# Previously empty, which made `pip install -e .` install nothing while
-# README.md presented it as part of the setup. Mirrors requirements.txt;
-# the exact versions of a known-working environment are in requirements.lock.txt.
+# Lower bounds only; README.md, Section 1, gives the versions the package was tested with.
 dependencies = [
     "numpy>=1.23",
     "pandas>=1.5",

@@ -1,0 +1,253 @@
+{
+  "name": "CaST",
+  "description": "four signal types, five score features",
+  "features": {
+    "E": "dense text index over label + one definition sentence + one synonym",
+    "B": "BM25 over the identical documents",
+    "H": "margin-trained Euclidean structural embedding, via a learned adapter",
+    "T_max": "traversal: strongest single supporting neighbour",
+    "T_vote": "traversal: summed support over neighbours"
+  },
+  "geometry": "euclidean",
+  "dim": 256,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "normalisation": "per-query z-score over the pooled candidates",
+  "pool": "union of each channel's top 200, every candidate rescored under all features",
+  "weight_selection": "one vector per protocol, simplex grid at 0.1, chosen on the validation split with the protocol's own edge filter and index restriction mirrored onto it",
+  "weights": {
+    "edge_holdout": {
+      "E": 0.2,
+      "B": 0.3,
+      "H": 0.3,
+      "T_max": 0.1,
+      "T_vote": 0.1
+    },
+    "full": {
+      "E": 0.0,
+      "B": 0.1,
+      "H": 0.1,
+      "T_max": 0.8,
+      "T_vote": 0.0
+    },
+    "inductive": {
+      "E": 0.1,
+      "B": 0.3,
+      "H": 0.4,
+      "T_max": 0.1,
+      "T_vote": 0.1
+    }
+  },
+  "bm25_params": {
+    "full": {
+      "hpo": {
+        "seed0": [
+          1.5,
+          0.75
+        ],
+        "seed1": [
+          1.5,
+          0.75
+        ],
+        "seed2": [
+          1.5,
+          0.75
+        ],
+        "seed3": [
+          2.0,
+          0.75
+        ],
+        "seed4": [
+          1.5,
+          0.75
+        ]
+      },
+      "do": {
+        "seed0": [
+          1.2,
+          1.0
+        ],
+        "seed1": [
+          1.5,
+          1.0
+        ],
+        "seed2": [
+          1.5,
+          1.0
+        ],
+        "seed3": [
+          1.5,
+          1.0
+        ],
+        "seed4": [
+          1.5,
+          1.0
+        ]
+      },
+      "go": {
+        "seed0": [
+          1.2,
+          1.0
+        ],
+        "seed1": [
+          0.9,
+          1.0
+        ],
+        "seed2": [
+          1.2,
+          1.0
+        ],
+        "seed3": [
+          0.9,
+          1.0
+        ],
+        "seed4": [
+          0.9,
+          1.0
+        ]
+      }
+    },
+    "edge_holdout": {
+      "hpo": {
+        "seed0": [
+          1.5,
+          0.75
+        ],
+        "seed1": [
+          1.5,
+          0.75
+        ],
+        "seed2": [
+          1.5,
+          0.75
+        ],
+        "seed3": [
+          2.0,
+          0.75
+        ],
+        "seed4": [
+          1.5,
+          0.75
+        ]
+      },
+      "do": {
+        "seed0": [
+          1.2,
+          1.0
+        ],
+        "seed1": [
+          1.5,
+          1.0
+        ],
+        "seed2": [
+          1.5,
+          1.0
+        ],
+        "seed3": [
+          1.5,
+          1.0
+        ],
+        "seed4": [
+          1.5,
+          1.0
+        ]
+      },
+      "go": {
+        "seed0": [
+          1.2,
+          1.0
+        ],
+        "seed1": [
+          0.9,
+          1.0
+        ],
+        "seed2": [
+          1.2,
+          1.0
+        ],
+        "seed3": [
+          0.9,
+          1.0
+        ],
+        "seed4": [
+          0.9,
+          1.0
+        ]
+      }
+    },
+    "inductive": {
+      "hpo": {
+        "seed0": [
+          2.0,
+          0.75
+        ],
+        "seed1": [
+          1.5,
+          0.75
+        ],
+        "seed2": [
+          1.2,
+          1.0
+        ],
+        "seed3": [
+          2.0,
+          0.75
+        ],
+        "seed4": [
+          1.2,
+          1.0
+        ]
+      },
+      "do": {
+        "seed0": [
+          1.5,
+          1.0
+        ],
+        "seed1": [
+          1.2,
+          1.0
+        ],
+        "seed2": [
+          1.5,
+          1.0
+        ],
+        "seed3": [
+          1.5,
+          1.0
+        ],
+        "seed4": [
+          0.9,
+          1.0
+        ]
+      },
+      "go": {
+        "seed0": [
+          1.5,
+          1.0
+        ],
+        "seed1": [
+          0.9,
+          1.0
+        ],
+        "seed2": [
+          0.9,
+          1.0
+        ],
+        "seed3": [
+          1.2,
+          1.0
+        ],
+        "seed4": [
+          1.2,
+          1.0
+        ]
+      }
+    }
+  },
+  "configuration_hash": "775fac381f4f6d25"
+}

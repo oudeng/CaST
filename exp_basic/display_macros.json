@@ -1,0 +1,6 @@
+{
+  "_comment": "Display names of the system variants, exactly the entries exp_basic/t31_make_tables.py reads from the manuscript preamble (\\newcommand{\\cast<suffix>}{...}; the bare \\cast is not among them). Used to resolve macro names in the label column of number_provenance.csv. Written from the manuscript when the release is built; do not edit by hand.",
+  "casttwo": "CaST w/o BM25 or traversal",
+  "castthree": "CaST w/o traversal",
+  "castfour": "CaST-4"
+}

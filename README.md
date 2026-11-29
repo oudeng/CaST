@@ -1,19 +1,21 @@
 # CaST — Calibrated Structure–Text Retrieval for Biomedical Ontologies
 
-Replication package for *CaST: Calibrated Structure–Text Retrieval for Biomedical
-Ontologies* (**under review**, IEEE Journal of Biomedical and Health Informatics).
+Code and result files accompanying *CaST: Calibrated Structure–Text Retrieval for
+Biomedical Ontologies* (manuscript JBHI-00881-2026, submitted to the IEEE Journal of
+Biomedical and Health Informatics).
 
-CaST grounds free-text queries in a biomedical ontology by combining three
-rankers over one shared candidate pool — a dense text index, BM25 over the same
-concept text, and a structural embedding of the `is-a` graph — with **mixing
-weights that are constants chosen once on a validation split**, one pair per
-query family. The finding the paper is built on is that a routing classifier's
-posterior is not a fusion weight: recalibrating that weight, with no change to
-the gate, the encoder or the embedding, accounts for the entire improvement.
+Grounding biomedical text in ontologies is normally evaluated as retrieval: given a
+concept, return its parents. We show that this is two tasks. Within the inherited
+weighting ladder, fusion-scale calibration rather than representation geometry
+determines performance. A routing classifier's posterior is not a fusion weight.
+These four sentences are quoted from the manuscript's abstract. The released
+configuration, `FINAL_CONFIG.json`, combines five score features of four signal types
+(a dense text index, BM25 over the same concept text, a structural embedding and two
+traversal features), with one weight vector per protocol.
 
-> ⚠️ The package is released for replication. Numbers in the paper come from the
-> CSVs in `results/`, and every table and figure in the manuscript is generated
-> from them by the scripts in `exp_basic/` — nothing is typed by hand.
+> ⚠️ The package is released for replication. Main-text Tables I–VI and Fig. 2 are
+> generated from the files in `results/` by `exp_basic/regen_main_floats.py`; Section 3.1
+> says what that command covers and what it does not.
 
 ---
 
@@ -29,67 +31,95 @@ pip install -e .
 Tested with Python 3.10.19, PyTorch 2.9.1+cu128, hnswlib 0.8.0 and
 sentence-transformers 5.2.0.
 
-> **Note on `pip install -e .`** — an earlier release of this code could not be
-> installed: its version string was not PEP 440 compliant, so the editable
-> install failed for everyone who tried it. The version is now `0.3.0` and the
-> editable install works. If you took the code from the earlier repository and
-> could not install it, this was why.
+`pyproject.toml` gives lower bounds only, so `pip install -e .` installs the versions
+that are current when it runs. In a new environment built with the last two commands
+above in November 2026, conda installed Python 3.10.22, and `pip install -e .`
+installed PyTorch 2.14.1, Matplotlib 3.10.9 and sentence-transformers 6.3.0 and
+compiled `hnswlib` 0.8.0 from source, which needs a C++ compiler. The command of
+Section 3.1 passed there; Section 3.1 says what that means for the two figure files.
 
-Set `CAST_ROOT` to the checkout if you run scripts from another directory:
-
-```bash
-export CAST_ROOT=$(pwd)
-```
+> **Note on `pip install -e .`** — an earlier release of this code declared the
+> version `0.2.x`, which is not a valid PEP 440 version, and `pip install -e .` stops
+> on it with a configuration error. The version is now `0.3.0`.
 
 ## 2. Data
 
-Three public ontologies, pinned by release and verified by checksum at download
-time. Nothing needs an account or a licence.
+Three public ontologies, each pinned to one release:
 
-| Ontology | Release | Concepts | Source |
-|---|---|---:|---|
-| HPO | `hp/releases/2026-01-08` | 19,408 | https://hpo.jax.org/ |
-| DO | `releases/2025-12-23` | 12,001 | https://disease-ontology.org/ |
-| GO | `releases/2026-06-15` | 38,245 | http://geneontology.org/ |
+| Ontology | Release | Concepts |
+|---|---|---:|
+| HPO | `hp/releases/2026-01-08` | 19,408 |
+| DO | `releases/2025-12-23` | 12,001 |
+| GO | `releases/2026-06-15` | 38,245 |
 
-```bash
-python scripts/00_download_data.py        # downloads and verifies md5 + sha256
-```
+`scripts/00_download_data.py` records the release and the MD5 of each file and rejects
+a file whose MD5 does not match. By default it copies the
+release files from a local directory (`--pinned_dir`); `--from_network` downloads from
+the OBO PURLs instead, which serve the current release, so the check fails once a newer
+release is out. The release files are not part of this package.
 
-The text encoder is `pritamdeka/S-BioBERT-snli-multinli-stsb` (768-d), fetched
-from the Hugging Face hub on first use.
+The text encoder is `pritamdeka/S-BioBERT-snli-multinli-stsb`, loaded through
+`sentence-transformers` (`src/hyem/text/embedder.py`); `exp_basic/run_pipeline_R1.sh`
+passes this name by default.
 
 ## 3. Reproducing the paper
 
-### 3.1 Tables and figures, from the released CSVs
+### 3.1 Main-text Tables I–VI and Fig. 2, from the released result files
 
-No training required — this regenerates every table and figure in the manuscript
-and the supplement from `results/`:
+No training required:
 
-```bash
-python exp_basic/t31_make_tables.py     # all 14 LaTeX tables + number provenance
-python exp_basic/t32_figs.py            # Fig. 1 (architecture) and Fig. 2
-```
+    python exp_basic/regen_main_floats.py        # Tables I–VI and Fig. 2 -> regen_out/
 
-`results/number_provenance.csv` maps every printed number back to the CSV it
-came from.
+The script first checks 51 files against the size and SHA-256 recorded in
+`results/regen_inputs.tsv`: every data file under `results/`, and `FINAL_CONFIG.json`.
+Thirty of the 51 are the inputs of the two generators; the map marks the other 21 with
+`-`. If one of the 30 is missing, or differs and `--allow-changed-inputs` is not given,
+the script stops before running a generator; a missing or changed file among the other
+21 is reported as a warning and the run goes on.
 
-### 3.2 End-to-end, from the ontologies
+It then copies the two generators, unedited, into a scratch copy of the directory
+layout they were written for (`regen_out/_view/`) and runs them there:
+`exp_basic/t91_main_floats.py` for the tables and `exp_basic/t92_main_figs.py` for the
+figure. Fifteen of the files they write are compared with
+`results/regen_expected.sha256`: the six `.tex` tables, seven CSVs (the source rows of
+Tables I–V and the values plotted in the two panels of Fig. 2), and the two figure
+files. The tables and the CSVs must match exactly. The two figure files matched the
+recorded bytes under the Matplotlib they were recorded with (3.10.8, from the conda
+defaults channel) and differed under Matplotlib 3.10.6, 3.10.7 and 3.10.9; the script
+reports that difference without failing. The cell list of Table VI is written to
+`regen_out/main/cell_lists/` and is not compared.
 
-```bash
-bash exp_basic/run_pipeline_R1.sh --data_dir <output_dir> --dataset hpo \
-     --protocol inductive --dim 256 --seed 0
-```
+The generators' file names do not follow the printed table numbers:
 
-`--data_dir` is required and the script refuses to write inside a frozen
-artefact directory. The pipeline runs: download → build queries → encode text →
-train the structural embedding → train the adapter → train the gate → build
-indexes → evaluate.
+| printed | table file | source rows |
+|---|---|---|
+| Table I | `tab1_ontologies.tex` | `table1_ontologies.csv` |
+| Table II | `tab4_weights.tex` | `table4_weights.csv` |
+| Table III | `tab2_tasks.tex` | `table2_tasks.csv` |
+| Table IV | `tab3_main.tex` | `table3_main.csv` |
+| Table V | `tab5_realmention.tex` | `table5_realmention.csv` |
+| Table VI | `tab6_summary.tex` | — |
 
-The main-text results are the diagonal of a five-seed matrix over three
-ontologies and two protocols; the fusion control adds BM25
-(`exp_basic/t261_fusion.py`) and the ablation ladder is
-`exp_basic/t262_alpha_ladder.py`.
+Inside the checkout the command writes only under `regen_out/`, which git ignores.
+
+The exit status is 0 when every exact comparison passes, 1 when a generator fails or
+an exact comparison fails, and 2 when an input of the generators is missing or differs.
+`--allow-changed-inputs` runs the generators on inputs that differ from the map, for
+example CSVs you recomputed; the outputs are still compared.
+
+The table generator imports `torch` and `hnswlib` through the package's library,
+so the dependencies of Section 1 have to be installed before the command is run.
+
+This command does not regenerate Fig. 1, whose drawing script is not part of this
+package, or the tables of the supplement.
+
+### 3.2 The other scripts
+
+The other scripts under `exp_basic/` and `scripts/` are shipped as the record of how
+the models were trained and how the result files were computed. Most of them read run
+directories or paths of the directory layout they were developed in, which this
+checkout does not contain, and this package does not claim that any of them runs from
+it. The trained models behind the reported numbers are archived (Section 7).
 
 ## 4. Repository layout
 
@@ -98,74 +128,89 @@ src/hyem/          library: ontology parsing, embeddings, geometry, indexing,
                    candidate pooling, evaluation, statistics
 scripts/           numbered pipeline stages 00–18
 exp_basic/         experiment drivers, aggregation, table and figure generators
-results/           the CSVs the paper's numbers are computed from
+FINAL_CONFIG.json  the released configuration: features, weights per protocol, BM25 constants
+results/           result files; results/regen_inputs.tsv lists each with its size and
+                   SHA-256 and marks the 30 that Tables I–VI and Fig. 2 are generated from
+results/run_meta/  per ontology: node, edge and depth counts and the parent map of one
+                   training cell, read by the Table I generator
+regen_out/         written by exp_basic/regen_main_floats.py; ignored by git
 ```
 
 > **Why the package is called `hyem`.** The system was developed under an earlier
-> name. The Python package, the artefact filenames and the `method` column values
-> in the CSVs still use it, because those identifiers are load-bearing links
-> between the released CSVs and the archived artefacts — renaming them would
-> orphan the released results for no scientific gain. They are identifiers, not a
-> claim about the method.
+> name. The Python package and the file names inside the archived artifacts still use
+> it, because those identifiers are load-bearing links between this code and the
+> archived artefacts — renaming them would orphan the released results for no
+> scientific gain. They are identifiers, not a claim about the method.
 
 ## 5. Reproduction pitfalls
 
-These cost us time; they will cost you the same time if you skip them.
-
-1. **HNSW must be seeded *and* single-threaded.** `hnswlib`'s graph construction
-   is both randomised and multithreaded, so without `random_seed` **and**
-   `num_threads=1` you get a different index binary on every build. The effect on
-   metrics is at most 2e-3, but bit-level reproducibility is lost.
+1. **HNSW must be seeded *and* single-threaded.** `hnswlib` builds its graph with
+   random choices and, by default, several threads, and a seed alone does not fix the
+   order in which threads insert nodes; `src/hyem/indexing/hnsw.py` therefore builds
+   every index with `random_seed=100` and `num_threads=1`.
 2. **`PYTHONHASHSEED=0` must be exported before the interpreter starts.** Setting
    it from inside the process is too late to have any effect.
 3. **Pin torch to one thread for any timing measurement.**
 4. **Run directories must encode the subset size**, or two scales of the same
-   ontology collide and one is silently skipped.
-5. **A shared GPU destroys timing and can deadlock.** With foreign CUDA contexts
-   resident on the device, each host synchronisation cost us ~20 ms — about
-   twenty times normal — and the training scripts synchronise once per step. A
-   cell that takes 142 s on an idle GPU did not finish step 4 in fifteen minutes;
-   the same cell finished end-to-end in 93 s on eight CPU threads. Running
-   several cells concurrently deadlocked reproducibly. Run serially.
-6. **Changing device requires re-running the whole comparison**, not adding new
-   cells to an old set. The measured CPU-vs-GPU difference in aggregate Hits@10
-   is 0.000–0.003, which is the same order as the smallest effects the paper
-   discusses.
+   ontology share one directory.
 
-## 6. Hardware and expected cost
+## 6. Hardware
 
-Everything in the paper runs on CPU. A single cell (one ontology, one protocol,
-one dimension, one seed) takes roughly 1.5 minutes end-to-end on 8 CPU threads
-at full ontology scale; the BM25 fusion matrix (30 cells) takes about 40 minutes;
-the ablation ladder about 5 minutes. Peak resident memory is ~1.1 GiB at
-`d=256`. A GPU is optional and, at batch size one, the sentence encoder is
-actually slower on it.
+The results reported in the paper were produced on one NVIDIA RTX A6000 (48 GiB) with
+an Intel Core i9-13900K and 128 GiB of system memory, except where the manuscript's
+Data and Code statement says otherwise. The command of Section 3.1 needs no GPU: it
+passed with no GPU visible to the process.
 
-## 7. Trained artefacts
+## 7. Trained artifacts
 
-This repository holds the code and the result CSVs. The trained artefacts are too
-large for it and are archived separately, under a DOI:
+This repository holds the code and the result CSVs. The trained artifacts are archived
+separately, under a DOI:
 
-> **https://doi.org/10.5281/zenodo.21737346**
+> **https://doi.org/10.5281/zenodo.24648267**
 
-That record contains, for all three ontologies, all three protocols and all five
-seeds at the recommended configuration (Euclidean, `d=256`):
+The record holds five archives of trained artifacts (1,011 files, 3.39 GB (3.16 GiB)
+compressed and 3.77 GB (3.51 GiB) extracted), a snapshot of this repository at the tag
+`v1.1-jbhi-r2`, and the files that describe them.
 
-| tier | contents | size |
-|---|---|---|
-| `cast-models` | structural embeddings, query adapter, gate and discriminator, plus the configuration that produced each cell | 1.21 GiB |
-| `cast-indexes` | prebuilt dense text index and the indexable-node restriction per cell | 0.93 GiB |
+| archive | what it holds | cells | files | compressed |
+|---|---|---:|---:|---|
+| `cast-models-lorentz-v1.1-jbhi-r2.tar.gz` | per cell: the structural embedding, two query adapters, two gates, the two training configurations, the index configuration, and `splits.json`, `parents.json`, `stats.json` | 45 | 495 | 1.08 GB (1.01 GiB) |
+| `cast-models-euclidean-v1.1-jbhi-r2.tar.gz` | the same files for the Euclidean cells | 30 | 330 | 0.72 GB (0.67 GiB) |
+| `cast-models-temporal-euclidean-v1.1-jbhi-r2.tar.gz` | the same files, except `stats.json`, for the runs of the temporal split | 15 | 150 | 0.38 GB (0.35 GiB) |
+| `cast-indexes-lorentz-euclidean-v1.1-jbhi-r2.tar.gz` | node text embeddings and indexable-node lists, one copy shared by the Lorentz and the Euclidean cells | — | 30 | 0.99 GB (0.93 GiB) |
+| `cast-indexes-temporal-euclidean-v1.1-jbhi-r2.tar.gz` | node text embeddings and indexable-node lists of the temporal runs | — | 6 | 0.21 GB (0.20 GiB) |
 
-633 files, 2.1 GB compressed. `MANIFEST.tsv` maps every file to the (ontology,
-protocol, seed) cell it came from; `SHA256SUMS` covers the archives. The index
-tier can also be rebuilt from public resources — the encoder is
-`pritamdeka/S-BioBERT-snli-multinli-stsb` (revision `21e0a55`) and the ontology
-snapshots are pinned by version and checksum in Section 2.
+A cell is one run: one ontology (HPO, DO or GO), one protocol and one seed (0 to 4).
+
+**Two structural embeddings are shipped.** The structural embedding was trained twice at
+`d=256`, once with the Lorentz and once with the Euclidean distance. The two training
+configurations of a Euclidean cell differ from those of the Lorentz cell with the same
+ontology, protocol and seed in the `geometry` field and in nothing else. The
+parent-retrieval results reported in the paper were computed with the Lorentz cells.
+`FINAL_CONFIG.json` reads `"geometry": "euclidean"`: that field names the embedding we
+recommend, not the one behind the reported numbers. The runs of the temporal split used
+the Euclidean embedding.
+
+**Protocols.** The Lorentz archive covers `full`, `edge_holdout` and `inductive`, 15 cells
+each. The Euclidean archive covers `full` and `inductive`, 15 cells each; no Euclidean run
+exists under `edge_holdout`. The temporal archive holds 15 runs, five seeds for each
+ontology, on node sets of their own.
+
+**The index archives hold arrays, not indexes.** They contain the text embedding of every
+node (`emb_nodes.npy`) and, for the `inductive` cells and the temporal runs, the list of
+nodes that may be indexed (`index_allowed_nodes.npy`). These are the arrays an index is
+built from; no built index file is shipped. No archive contains a discriminator file.
+
+`MANIFEST.tsv` gives, for every file, its SHA-256 and the geometry, subset seed and
+training seed of the cells that use it; `SHA256SUMS` covers the five archives, the code
+snapshot and `MANIFEST.tsv`. `README_ARTIFACTS.md` in the record gives the layout inside
+the archives and the commands to verify and extract them. `RELEASE_NOTES.md` in the
+record lists what was wrong in v1.0 of the record (`10.5281/zenodo.21737346`).
 
 ## 8. Licence and citation
 
 Released under the MIT licence (see `LICENSE`).
 
-The paper is **under review**; citation details will be added once it is
-published. Until then please cite this repository and the archived artefacts
-(see `CITATION.cff`).
+The paper is manuscript JBHI-00881-2026, submitted to the IEEE Journal of Biomedical
+and Health Informatics. `CITATION.cff` gives it as the preferred citation and lists the
+archived artifacts of Section 7 among its references.
