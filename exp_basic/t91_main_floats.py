@@ -627,14 +627,14 @@ def table6():
     r = "Margin that matters"
     g = grid["full"]
     if not all(g["cast3"][i] > g["dense"][i] for i in range(N)):
-        stop("CaST w/o traversal is not the stronger of the two graph-free rows under full")
-    C.rule(r, NAV, "the strongest retriever without graph access", N,
+        stop("CaST w/o traversal is not the stronger of the two traversal-free rows under full")
+    C.rule(r, NAV, "the strongest traversal-free retriever", N,
            [o for i in range(N) for o in (lv("cast3", "full")[i][0], lv("dense", "full")[i][0])],
            "count_positive(a-b)",
            "of the two rows of Table tab:tasks' full block that read no graph at query "
            "time, CaST w/o traversal is the higher on every ontology",
            sources=[x for i in range(N) for x in (g["cast3"][i], g["dense"][i])])
-    nav = ("lookup over the strongest retriever without graph access: "
+    nav = (r"lookup over the strongest traversal-free retriever, \castthree{}: "
            + tri(r, NAV, [g[LOOK][i] - g["cast3"][i] for i in range(N)], "{:+.3f}",
                  [[lv(LOOK, "full")[i][0], lv("cast3", "full")[i][0]] for i in range(N)],
                  op="a-b", sources=[[g[LOOK][i], g["cast3"][i]] for i in range(N)]))
@@ -820,7 +820,8 @@ def table6():
                       "selection over the (protocol, ontology) cells of the five-feature "
                       "system, printed to the three decimals the paper already prints",
                  inputs={"protocol": str(worst.protocol), "dataset": str(worst.dataset),
-                         "cells": int(len(g5))}),
+                         "cells": int(len(g5))})
+         + " in any of the nine protocol--ontology cells",
          est=r"Table~\ref{tab:sm-loo5}")
 
     # -- the fusion rule: the counts of Table tab:sm-fusion's caption, same code
@@ -858,7 +859,7 @@ def table6():
          + " of their "
          + C.val(r, BOTH, cnt["n"], "{:d}", [opnd(ff_f, within, "", "count")],
                  rule="contrasts of these two rules in the fusion study")
-         + " contrasts and nominally ahead in "
+         + " contrasts across the three protocols and nominally ahead in "
          + C.val(r, BOTH, cnt["behind"], "{:d}",
                  [opnd(ff_f, within + " and diff < 0", "", "count")],
                  rule="contrasts of these two rules in which CaST minus the alternative is "

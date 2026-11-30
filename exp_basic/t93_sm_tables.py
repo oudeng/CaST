@@ -197,8 +197,9 @@ def sm_valfix():
              r"validation split.} Same code path, same grid, same tests; the only change is "
              r"that the split hyperparameters are chosen on has the protocol's own filter "
              r"applied to it. Holm columns give the number of the five seeds that reject. "
-             r"No significance verdict changed; one sign changed, inside a contrast that is "
-             r"non-significant under both selections.",
+             r"\revisedcap[MS-11]{No contrast enters or leaves the set that rejects in all "
+             r"five seeds; three change their count of rejecting seeds. One} sign changed, "
+             r"inside a contrast that is non-significant under both selections.",
              "tab:sm-valfix", "llrrrcc")
     L += [r"Protocol & Contrast & published & recomputed & $\Delta$ & Holm (pub.) & Holm (rec.) \\",
           r"\midrule"]
@@ -279,9 +280,14 @@ def sm_regime():
              r"against in Table~IV of the main text were re-selected under the second as "
              r"well. \casttwo{} and \castthree{} land on the same vector either way under "
              r"both exposure-controlled protocols, so those rows are unchanged; BM25\,+\,dense "
-             r"moves by at most $0.005$ between regimes; we quote the global regime "
+             r"moves by at most $0.005$ between regimes; \revisedcap[MS-11]{under the two "
+             r"exposure-controlled protocols} we quote the global regime "
              r"throughout and give the per-protocol regime here as a sensitivity "
-             r"analysis, rather than selecting whichever is higher on test.",
+             r"analysis, rather than selecting whichever is higher on test. "
+             r"\revisedcap[MS-11]{Under \texttt{full} the two regimes differ for \castthree{} "
+             r"and for BM25\,+\,dense: Tables~III and~VI of the main text quote \castthree{} "
+             r"under its per-protocol vector, as Sec.~\ref{sm:fusion} states, and "
+             r"Table~\ref{tab:sm-strata} lists the global rows.}",
              "tab:sm-regime", "lllrrr")
     L += [r"Protocol & System & regime & HPO & DO & GO \\", r"\midrule"]
     NAME = {"cast2": r"\casttwo{}", "cast3": r"\castthree{}",
@@ -337,8 +343,13 @@ def sm_loo5():
              r"\emph{per-cell} re-selects on each cell's own validation split, "
              r"\emph{frozen} uses one vector for the whole protocol, \emph{LOO} selects on "
              r"two ontologies and applies the result to the third untouched. Values are "
-             r"averaged over the five seeds of each (ontology, protocol) cell, the same "
-             r"statistic as Table~II of the main text. The five-channel system transfers as "
+             r"averaged over the five seeds of each (ontology, protocol) "
+             r"\revisedcap[MS-11]{cell. The \emph{LOO} column follows the procedure of Table~II of "
+             r"the main text in a separate run on a coarser weight grid ($0.1$ against "
+             r"$0.05$), so its four-channel rows do not reproduce that table's range exactly: "
+             r"the worst cell is $-0.0140$ here and $-0.015$ there. The \emph{frozen} column "
+             r"is one vector per protocol, where that table freezes one vector across all "
+             r"protocols.} The five-channel system transfers as "
              r"well as the four-channel one, so the published transfer claim needs no "
              r"qualification by channel count. Single cells are noisier than their mean: the "
              rf"worst individual (ontology, protocol, seed) cell costs ${worst['cast4_max']:.3f}$ "
@@ -452,7 +463,8 @@ def sm_final_system():
          rf"it. Configuration hash \texttt{{{cfg['configuration_hash']}}}. Under "
          r"\texttt{full} the search sets $\mathrm{T_{vote}}$ to zero, where the system is "
          r"bit-identical to a max-only variant; the exposure-controlled protocols, where the "
-         r"queried concept is absent and evidence must accumulate across neighbors, are "
+         r"queried concept is absent \revisedcap[MS-12]{or its answering edge is gone} and "
+         r"evidence must accumulate across neighbors, are "
          r"the ones that give it weight.}",
          r"\label{tab:sm-final-system}",
          r"\begin{tabular}{l" + "r" * len(FEAT) + "rrr}", r"\toprule",
@@ -623,7 +635,11 @@ def sm_metrics():
              r"configuration: calibration lowers it relative to the structural branch "
              r"alone. Adding traversal-derived features substantially restores micro "
              r"ancestor-$F_1$ on DO, matches the structure-only branch on GO, and "
-             r"remains slightly below it on HPO.",
+             r"remains slightly below it on HPO. \revisedcap[MS-13]{This table ranks tied "
+             r"scores in node order, whereas for the same systems Table~IV of the main text "
+             r"counts a tie at the cut-off for the gold parent; the Hits@10 of the BM25 and "
+             r"traversal-only rows therefore reads up to $0.006$ lower here, and the other "
+             r"rows the two tables share agree.}",
              "tab:sm-metrics", "ll" + "r" * len(MET))
     L += [r"Ontology & System & " + " & ".join(n for _, n in MET) + r" \\", r"\midrule"]
     for ds in DS:
@@ -698,10 +714,11 @@ def sm_stats():
              r"outcomes, and two bootstraps. The query bootstrap treats every (seed, query) "
              r"row as independent; the cluster bootstrap resamples concepts and carries all "
              r"of a concept's rows together, which is the only clustering present once the "
-             r"generator is known to emit one query per concept. This study predates the "
-             r"per-protocol weight freezing, so its \texttt{cast4} arm is the single-global-"
-             r"vector variant; the \texttt{cast4-cast3} row is therefore $+0.018$ on HPO "
-             r"rather than the $+0.046$ of Table~IV of the main text. What it establishes "
+             r"generator is known to emit one query per concept. \revisedcap[MS-11]{This "
+             r"study predates the final system: its \texttt{cast4} arm is the four-feature "
+             r"variant under a single global vector, so its \texttt{cast4-cast3} row, "
+             r"$+0.0189$ on HPO, is not the $+0.056$ of Table~IV of the main text, which is "
+             r"the five-feature system under per-protocol constants.} What it establishes "
              r"is that the three tests agree with each other on the same outcomes, which "
              r"does not depend on which weight vector produced them.",
              "tab:sm-stats", "llrrrccc")
